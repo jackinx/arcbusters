@@ -1,0 +1,14 @@
+# Godot
+.godot/
+export_credentials.cfg
+build/
+reports/
+
+# OS
+Thumbs.db
+.DS_Store
+*.tmp
+
+# Python tooling
+__pycache__/
+.venv/
