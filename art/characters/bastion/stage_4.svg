@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bastion — stage 4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bastion - stage 4">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<g transform="translate(0 -4)">
 <polygon points="100.0,386.0 172.0,386.0 160.0,444.0 110.0,444.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="336.0,386.0 404.0,386.0 394.0,444.0 344.0,444.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="120.0,402.0 120.0,276.0 132.0,276.0 132.0,238.0 180.0,238.0 180.0,276.0 212.0,276.0 212.0,226.0 272.0,226.0 272.0,276.0 310.0,276.0 310.0,244.0 364.0,244.0 364.0,276.0 380.0,276.0 380.0,402.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
@@ -12,10 +13,9 @@
 <polygon points="84.0,288.0 128.0,274.0 144.0,404.0 96.0,416.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="92.0,298.0 120.0,288.0 128.0,346.0 98.0,354.0" fill="#7FB0FF" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="360.0,282.0 404.0,298.0 408.0,372.0 364.0,366.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="324.6,354.6 392.2,367.6 403.8,288.4 335.4,281.4" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="385.9,378.6 419.7,384.6 432.3,277.4 398.1,275.4" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
-<ellipse cx="424.0" cy="331.0" rx="13.0" ry="38.0" transform="rotate(90.0 424.0 331.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="352.2,365.7 355.0,346.1 362.1,298.3 365.0,278.7" fill="#E0A73C" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="325.9,329.8 407.4,342.8 416.6,249.2 334.1,246.2" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="408.0" cy="296.0" rx="12.0" ry="44.0" transform="rotate(0.0 408.0 296.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="359.8,339.1 361.9,317.6 367.0,265.1 369.1,243.6" fill="#E0A73C" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="335.0,300.9 334.0,258.8 302.0,257.2 297.0,299.1" fill="#A9711C" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="244.0" cy="350.0" r="30.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="244.0" cy="350.0" r="25.0" fill="#6FE3FF" stroke="none" opacity="0.42"/>
@@ -23,4 +23,5 @@
 <polygon points="135.0,276.0 145.0,276.0 145.0,210.0 135.0,210.0" fill="#7FB0FF" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="145.0,212.0 202.0,221.0 202.0,245.0 145.0,254.0" fill="#2F6BFF" stroke="#14171F" stroke-width="8.10"/>
 <circle cx="166.0" cy="232.0" r="7.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </svg>

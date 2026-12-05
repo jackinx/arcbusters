@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="zephyr — stage 5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="zephyr - stage 5">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
-<ellipse cx="254.0" cy="450.0" rx="136.0" ry="10.0" fill="#6FE3FF" stroke="none" opacity="0.38"/>
+<g transform="translate(0 -6)">
+<ellipse cx="254.0" cy="454.0" rx="136.0" ry="10.0" fill="#6FE3FF" stroke="none" opacity="0.38"/>
 <rect x="196.0" y="334.0" width="48.0" height="40.0" rx="14.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
 <rect x="268.0" y="334.0" width="48.0" height="40.0" rx="14.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="212.0,364.0 208.0,324.0 222.0,284.0 288.0,284.0 302.0,324.0 298.0,364.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
@@ -23,8 +24,9 @@
 <polygon points="306.8,175.7 316.2,143.0 366.4,226.8" fill="#5486FF" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="214.0" cy="322.0" r="12.0" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="268.7,308.3 278.1,275.6 336.0,361.6" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
-<ellipse cx="254.0" cy="420.0" rx="108.0" ry="7.0" fill="#6FE3FF" stroke="none" opacity="0.55"/>
+<ellipse cx="254.0" cy="432.0" rx="108.0" ry="7.0" fill="#6FE3FF" stroke="none" opacity="0.55"/>
 <polygon points="295.0,380.0 305.0,380.0 305.0,250.0 295.0,250.0" fill="#1B3FA8" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="305.0,252.0 362.0,261.0 362.0,285.0 305.0,294.0" fill="#2F6BFF" stroke="#14171F" stroke-width="8.10"/>
 <circle cx="326.0" cy="272.0" r="7.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </svg>

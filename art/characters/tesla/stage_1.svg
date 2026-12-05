@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tesla — stage 1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tesla - stage 1">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<g transform="translate(0 -2)">
 <rect x="168.0" y="386.0" width="176.0" height="58.0" rx="8.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="210.0,344.0 298.0,344.0 288.0,386.0 220.0,386.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="224.0,392.0 220.0,336.0 232.0,292.0 290.0,292.0 302.0,336.0 298.0,392.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
@@ -11,4 +12,5 @@
 <circle cx="261.0" cy="352.0" r="11.0" fill="#76C3D1" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="321.0,422.0 331.0,422.0 331.0,300.0 321.0,300.0" fill="#7289D4" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="331.0,302.0 388.0,311.0 388.0,335.0 331.0,344.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</g>
 </svg>

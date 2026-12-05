@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="phoenix — stage 5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="phoenix - stage 5">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
-<ellipse cx="250.0" cy="452.0" rx="158.0" ry="10.0" fill="#6FE3FF" stroke="none" opacity="0.38"/>
+<g transform="translate(0 -14)">
+<ellipse cx="250.0" cy="462.0" rx="158.0" ry="10.0" fill="#6FE3FF" stroke="none" opacity="0.38"/>
 <polygon points="243.3,328.0 156.5,409.1 163.5,418.9 268.7,364.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="245.1,336.6 185.5,424.0 194.5,432.0 274.9,363.4" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="249.1,345.8 217.6,427.6 226.4,432.4 278.9,362.2" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
@@ -16,12 +17,12 @@
 <polygon points="252.0,282.0 296.0,280.0 304.0,300.0 250.0,304.0" fill="#5486FF" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="300.0,264.0 314.0,232.0 330.0,266.0" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="298.0,284.0 346.0,278.0 356.0,344.0 304.0,350.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="312.0,331.1 450.5,282.3 441.5,253.7 300.0,292.9" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
-<ellipse cx="446.0" cy="268.0" rx="15.0" ry="23.0" transform="rotate(86.0 446.0 268.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="305.7,332.0 461.8,329.0 462.2,299.0 306.3,292.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
-<ellipse cx="462.0" cy="314.0" rx="15.0" ry="23.0" transform="rotate(86.0 462.0 314.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="299.2,330.8 438.9,376.1 449.1,347.9 312.8,293.2" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
-<ellipse cx="444.0" cy="362.0" rx="15.0" ry="23.0" transform="rotate(86.0 444.0 362.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="312.1,331.1 442.5,284.3 433.5,255.7 299.9,292.9" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="438.0" cy="270.0" rx="15.0" ry="23.0" transform="rotate(86.0 438.0 270.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="305.7,332.0 451.8,329.0 452.2,299.0 306.3,292.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="452.0" cy="314.0" rx="15.0" ry="23.0" transform="rotate(86.0 452.0 314.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="299.3,330.9 431.0,372.1 441.0,343.9 312.7,293.1" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="436.0" cy="358.0" rx="15.0" ry="23.0" transform="rotate(86.0 436.0 358.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="328.1,305.7 393.6,285.8 390.4,274.2 323.9,290.3" fill="#FF4D8D" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="288.0" cy="322.0" r="26.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="288.0" cy="322.0" r="21.0" fill="#6FE3FF" stroke="none" opacity="0.42"/>
@@ -30,4 +31,5 @@
 <polygon points="235.0,310.0 245.0,310.0 245.0,234.0 235.0,234.0" fill="#5486FF" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="245.0,236.0 302.0,245.0 302.0,269.0 245.0,278.0" fill="#2F6BFF" stroke="#14171F" stroke-width="8.10"/>
 <circle cx="266.0" cy="256.0" r="7.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </svg>

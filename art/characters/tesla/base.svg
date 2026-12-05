@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tesla — base">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tesla - base silhouette">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<g transform="translate(0 -2)">
 <rect x="152.0" y="392.0" width="208.0" height="50.0" rx="16.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
 <rect x="170.0" y="380.0" width="172.0" height="20.0" rx="8.0" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="164.0,392.0 196.0,392.0 190.0,442.0 172.0,442.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
@@ -9,16 +10,17 @@
 <ellipse cx="261.0" cy="354.0" rx="62.0" ry="13.0" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
 <ellipse cx="261.0" cy="326.0" rx="70.0" ry="13.0" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
 <ellipse cx="261.0" cy="298.0" rx="62.0" ry="13.0" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="252.0,291.1 194.5,165.4 181.5,170.6 228.0,300.9" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="296.0,300.9 342.5,170.6 329.5,165.4 272.0,291.1" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
-<circle cx="188.0" cy="168.0" r="16.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
-<circle cx="336.0" cy="168.0" r="16.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
-<circle cx="262.0" cy="190.0" r="44.0" fill="#DCE4F0" stroke="none" opacity="0.30"/>
-<circle cx="262.0" cy="190.0" r="32.0" fill="#9A5CFF" stroke="#14171F" stroke-width="9.00"/>
-<circle cx="254.0" cy="180.0" r="10.0" fill="#FFFFFF" stroke="none" opacity="0.85"/>
+<polygon points="251.8,290.6 202.4,197.1 189.6,202.9 228.2,301.4" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="295.8,301.4 334.4,202.9 321.6,197.1 272.2,290.6" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="196.0" cy="200.0" r="13.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="328.0" cy="200.0" r="13.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="262.0" cy="176.0" r="44.0" fill="#DCE4F0" stroke="none" opacity="0.30"/>
+<circle cx="262.0" cy="176.0" r="32.0" fill="#9A5CFF" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="254.0" cy="166.0" r="10.0" fill="#FFFFFF" stroke="none" opacity="0.85"/>
 <rect x="247.0" y="338.0" width="28.0" height="46.0" rx="7.0" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
 <rect x="252.0" y="343.0" width="18.0" height="9.0" rx="3.0" fill="#DCE4F0" stroke="#14171F" stroke-width="9.00" opacity="0.95"/>
 <polygon points="321.0,422.0 331.0,422.0 331.0,300.0 321.0,300.0" fill="#E7EDF6" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="331.0,302.0 388.0,311.0 388.0,335.0 331.0,344.0" fill="#B9C4D4" stroke="#14171F" stroke-width="8.10"/>
 <circle cx="352.0" cy="322.0" r="7.0" fill="#FFFFFF" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </svg>

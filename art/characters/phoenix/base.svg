@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="phoenix — base">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="phoenix - base silhouette">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<g transform="translate(0 -14)">
 <polygon points="243.3,350.0 156.5,431.1 163.5,440.9 268.7,386.0" fill="#B9C4D4" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="245.1,358.6 185.5,446.0 194.5,454.0 274.9,385.4" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="256.2,336.9 154.3,382.3 157.7,393.7 267.8,375.1" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
@@ -23,4 +24,5 @@
 <polygon points="235.0,310.0 245.0,310.0 245.0,234.0 235.0,234.0" fill="#E7EDF6" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="245.0,236.0 302.0,245.0 302.0,269.0 245.0,278.0" fill="#B9C4D4" stroke="#14171F" stroke-width="8.10"/>
 <circle cx="266.0" cy="256.0" r="7.0" fill="#FFFFFF" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </svg>

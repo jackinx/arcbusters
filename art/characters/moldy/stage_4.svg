@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="moldy — stage 4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="moldy - stage 4">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<g transform="translate(0 8)">
 <rect x="112.0" y="370.0" width="172.0" height="62.0" rx="28.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
 <rect x="292.0" y="370.0" width="126.0" height="62.0" rx="28.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
 <rect x="126.0" y="398.0" width="144.0" height="20.0" rx="9.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
@@ -26,4 +27,5 @@
 <polygon points="147.0,292.0 157.0,292.0 157.0,210.0 147.0,210.0" fill="#1B3FA8" stroke="#14171F" stroke-width="7.20"/>
 <polygon points="157.0,212.0 214.0,221.0 214.0,245.0 157.0,254.0" fill="#2F6BFF" stroke="#14171F" stroke-width="8.10"/>
 <circle cx="178.0" cy="232.0" r="7.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </svg>

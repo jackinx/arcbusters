@@ -12,3 +12,6 @@ Thumbs.db
 # Python tooling
 __pycache__/
 .venv/
+
+# 로컬 QA 산출물
+art/_contact_sheet.html
