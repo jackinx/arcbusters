@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="anchor icon">
+<!-- ArcBusters UI icon. Monochrome silhouette with a 2px light halo so it reads on any solid background. -->
+<g id="halo">
+<polygon points="6.0,67.0 88.5,67.0 84.9,78.0 9.7,78.0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="11.5,50.1 82.6,50.1 85.3,67.0 8.8,67.0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="70.6,50.1 82.6,50.1 85.3,67.0 70.6,67.0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="14.3,52.8 80.3,52.8 80.3,56.0 14.3,56.0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="22.5" cy="40.4" r="11.5" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="22.5" cy="40.4" r="3.2" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="15.2,32.2 23.0,29.9 25.7,38.6 17.5,40.9" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="41.8,37.2 60.1,37.2 61.5,47.3 40.4,47.3" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="54.8,38.6 60.3,38.6 60.3,22.1 54.8,22.1" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="57.6" cy="22.1" r="4.1" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="57.6" cy="22.1" r="1.4" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="45.5,52.5 71.2,42.4 68.6,34.1 41.7,40.3" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="46.5,52.7 49.9,51.4 46.0,38.7 42.4,39.6" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="71.2,42.4 75.1,42.8 71.6,31.4 68.6,34.1" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<ellipse cx="74.2" cy="36.9" rx="2.1" ry="4.4" transform="rotate(73.0 74.2 36.9)" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="73.1,39.3 88.5,33.4 88.0,31.6 71.9,35.5" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="87.8,27.5 90.0,32.0 88.3,35.7" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="48.6" cy="61.5" r="6.0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="48.6" cy="61.5" r="4.8" fill="#F7F9FC" stroke="#F7F9FC" opacity="0.42"/>
+<circle cx="48.6" cy="61.5" r="2.5" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="64.5,38.6 66.7,38.6 66.7,23.5 64.5,23.5" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<polygon points="66.7,23.9 79.8,26.0 79.8,31.5 66.7,33.6" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+<circle cx="71.6" cy="28.5" r="1.6" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="5.2"/>
+</g>
+<g id="glyph">
+<polygon points="6.0,67.0 88.5,67.0 84.9,78.0 9.7,78.0" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="11.5,50.1 82.6,50.1 85.3,67.0 8.8,67.0" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="70.6,50.1 82.6,50.1 85.3,67.0 70.6,67.0" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="14.3,52.8 80.3,52.8 80.3,56.0 14.3,56.0" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="22.5" cy="40.4" r="11.5" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="22.5" cy="40.4" r="3.2" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="15.2,32.2 23.0,29.9 25.7,38.6 17.5,40.9" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="41.8,37.2 60.1,37.2 61.5,47.3 40.4,47.3" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="54.8,38.6 60.3,38.6 60.3,22.1 54.8,22.1" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="57.6" cy="22.1" r="4.1" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="57.6" cy="22.1" r="1.4" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="45.5,52.5 71.2,42.4 68.6,34.1 41.7,40.3" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="46.5,52.7 49.9,51.4 46.0,38.7 42.4,39.6" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="71.2,42.4 75.1,42.8 71.6,31.4 68.6,34.1" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<ellipse cx="74.2" cy="36.9" rx="2.1" ry="4.4" transform="rotate(73.0 74.2 36.9)" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="73.1,39.3 88.5,33.4 88.0,31.6 71.9,35.5" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="87.8,27.5 90.0,32.0 88.3,35.7" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="48.6" cy="61.5" r="6.0" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="48.6" cy="61.5" r="4.8" fill="#14171F" stroke="#14171F" opacity="0.42"/>
+<circle cx="48.6" cy="61.5" r="2.5" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="64.5,38.6 66.7,38.6 66.7,23.5 64.5,23.5" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<polygon points="66.7,23.9 79.8,26.0 79.8,31.5 66.7,33.6" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+<circle cx="71.6" cy="28.5" r="1.6" fill="#14171F" stroke="#F7F9FC" stroke-width="0.1"/>
+</g>
+</svg>

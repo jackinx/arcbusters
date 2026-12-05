@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="anchor - stage 1">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<polygon points="96.0,396.0 426.0,388.0 416.0,440.0 104.0,440.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="120.0,334.0 398.0,328.0 412.0,396.0 106.0,396.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="342.0,328.0 398.0,328.0 412.0,396.0 350.0,396.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="152.0" cy="300.0" r="42.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="152.0" cy="300.0" r="14.0" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="165.3,319.7 332.8,288.8 327.2,255.2 158.7,280.3" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="333.1,286.7 388.7,272.7 383.3,247.3 326.9,257.3" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="386.0,240.0 414.0,254.0 394.0,276.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="196.0,348.0 274.0,344.0 278.0,366.0 200.0,370.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="300.0,400.0 382.0,396.0 386.0,418.0 304.0,422.0" fill="#5A3B2A" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="262.0" cy="368.0" r="26.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="262.0" cy="368.0" r="21.0" fill="#76C3D1" stroke="none" opacity="0.42"/>
+<circle cx="262.0" cy="368.0" r="11.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="331.0,268.0 341.0,268.0 341.0,202.0 331.0,202.0" fill="#474B71" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="341.0,204.0 398.0,213.0 398.0,237.0 341.0,246.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</svg>

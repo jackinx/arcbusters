@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="forge - stage 5">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<ellipse cx="256.0" cy="448.0" rx="160.0" ry="10.0" fill="#6FE3FF" stroke="none" opacity="0.38"/>
+<polygon points="112.0,400.0 424.0,400.0 404.0,414.0 128.0,414.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<rect x="152.0" y="418.0" width="74.0" height="12.0" rx="6.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<rect x="296.0" y="418.0" width="74.0" height="12.0" rx="6.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="333.0" cy="432.0" rx="40.0" ry="6.0" fill="#6FE3FF" stroke="none" opacity="0.55"/>
+<polygon points="174.0,352.0 212.0,352.0 212.0,250.0 174.0,250.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="166.0,316.0 230.0,316.0 222.0,354.0 172.0,354.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="237.8,312.8 144.0,184.7 104.0,211.3 186.2,347.2" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="145.0,186.3 117.1,154.7 90.9,169.3 103.0,209.7" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="116.0,153.0 109.2,130.6 72.4,158.2 92.0,171.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="92.0" cy="138.0" rx="10.0" ry="19.0" transform="rotate(53.0 92.0 138.0)" fill="#FF5A18" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="199.9,252.3 187.5,260.5 157.3,280.7 144.9,288.9" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
+<rect x="86.0" y="288.0" width="48.0" height="64.0" rx="14.0" fill="#6E7C93" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="110.0" cy="310.0" r="11.0" fill="#FFD98A" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="110.0" cy="310.0" r="5.0" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="141.0,305.6 132.9,323.3 131.5,340.9 137.6,355.9 149.3,366.3 164.4,372.2 181.6,374.2 200.3,372.6 219.6,367.3 238.6,358.2 256.0,345.7 248.0,334.3 231.4,345.6 214.5,353.0 197.7,357.0 182.0,357.8 168.6,355.8 158.6,351.4 152.6,345.6 150.2,338.7 151.4,329.0 159.0,314.4" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="145.3,307.1 136.3,321.9 134.3,336.1 139.7,348.0 150.5,355.8 164.6,360.2 181.1,361.4 199.2,359.6 217.8,354.7 235.9,346.6 252.2,335.3 247.8,328.7 231.9,339.3 215.0,346.6 197.6,350.8 181.1,352.2 166.4,350.8 154.8,347.0 147.5,341.5 144.6,334.9 146.2,325.9 154.7,312.9" fill="#8C2A08" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="336.0,310.0 430.0,310.0 430.0,326.0 336.0,326.0" fill="#5486FF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="330.0,326.0 436.0,326.0 436.0,342.0 330.0,342.0" fill="#2F6BFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="340.0,342.0 428.0,342.0 428.0,352.0 340.0,352.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="332.0,288.0 342.0,288.0 342.0,352.0 332.0,352.0" fill="#1B3FA8" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="96.0,328.0 256.0,328.0 256.0,338.0 96.0,338.0" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="352.0,290.0 430.0,290.0 430.0,304.0 352.0,304.0" fill="#E7EDF6" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="402.0,280.0 430.0,280.0 430.0,288.0 402.0,288.0" fill="#FF5A18" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="250.0" cy="374.0" r="24.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="250.0" cy="374.0" r="19.0" fill="#6FE3FF" stroke="none" opacity="0.42"/>
+<circle cx="250.0" cy="374.0" r="10.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="241.0,306.0 251.0,306.0 251.0,220.0 241.0,220.0" fill="#1B3FA8" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="251.0,222.0 308.0,231.0 308.0,255.0 251.0,264.0" fill="#2F6BFF" stroke="#14171F" stroke-width="8.10"/>
+<circle cx="272.0" cy="242.0" r="7.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+</svg>

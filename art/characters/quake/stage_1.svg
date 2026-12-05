@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="quake - stage 1">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<polygon points="146.0,420.0 352.0,410.0 358.0,440.0 142.0,440.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="174.0,392.0 342.0,382.0 334.0,302.0 180.0,308.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="302.0,382.0 342.0,382.0 334.0,302.0 302.0,304.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="148.0,268.0 356.0,278.0 366.0,306.0 140.0,300.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="206.0,272.0 230.0,272.0 228.0,176.0 204.0,176.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="200.0,160.0 200.0,186.0 330.0,198.0 330.0,172.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="326.0,182.0 396.0,198.0 394.0,220.0 324.0,204.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="388.0,208.0 398.0,208.0 400.0,292.0 390.0,292.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="400.0" cy="320.0" r="32.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="211.8,256.3 164.9,222.2 136.2,263.2 184.2,295.7" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="158.3,218.9 121.2,203.7 103.8,256.9 142.7,266.5" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="112.5" cy="230.3" rx="22.0" ry="24.0" transform="rotate(40.0 112.5 230.3)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="186.0,330.0 268.0,326.0 272.0,352.0 188.0,356.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="158.0,388.0 238.0,384.0 240.0,406.0 160.0,410.0" fill="#5A3B2A" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="252.0" cy="344.0" r="26.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="252.0" cy="344.0" r="21.0" fill="#76C3D1" stroke="none" opacity="0.42"/>
+<circle cx="252.0" cy="344.0" r="11.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="217.0,264.0 227.0,264.0 227.0,190.0 217.0,190.0" fill="#474B71" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="217.0,192.0 160.0,201.0 160.0,225.0 217.0,234.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</svg>
