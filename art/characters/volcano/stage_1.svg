@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="volcano — stage 1">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<polygon points="96.0,414.0 104.0,356.0 122.0,310.0 150.0,276.0 170.0,250.0 196.0,278.0 236.0,250.0 262.0,280.0 292.0,274.0 316.0,320.0 336.0,414.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="278.0,274.0 300.0,284.0 322.0,330.0 336.0,414.0 296.0,414.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="240.0,276.0 266.0,248.0 298.0,284.0 288.0,320.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="121.0,362.3 182.6,268.6 169.4,259.4 103.0,349.7" fill="#7289D4" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="219.0" cy="280.0" rx="46.0" ry="13.0" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="219.0" cy="281.0" rx="34.0" ry="9.0" fill="#FF7A1A" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="214.0" cy="340.0" r="28.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="214.0" cy="340.0" r="23.0" fill="#76C3D1" stroke="none" opacity="0.42"/>
+<circle cx="214.0" cy="340.0" r="12.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="258.0,298.0 310.0,268.0 330.0,312.0 292.0,344.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="307.7,325.4 363.4,283.0 329.4,241.0 276.3,286.6" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="362.7,282.2 371.4,267.4 358.8,251.9 346.2,236.4 330.0,241.8" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="150.0,330.0 232.0,324.0 238.0,356.0 156.0,362.0" fill="#5A3B2A" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="258.0,292.0 296.0,288.0 302.0,322.0 264.0,328.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="95.0,360.0 105.0,360.0 105.0,148.0 95.0,148.0" fill="#474B71" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="105.0,150.0 162.0,159.0 162.0,183.0 105.0,192.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</svg>

@@ -1,0 +1,29 @@
+extends GdUnitTestSuite
+## T0.01 / T0.02 — 고정소수점 기본 연산의 반올림·부호 규칙.
+## 이 규칙이 흔들리면 서버·클라 물리가 갈라진다. 그래서 가장 먼저 잠근다.
+
+
+func test_T0_01_mul_rounds_half_away_from_zero() -> void:
+	assert_that(Fx.mul(1500, 2000)).is_equal(3000)
+	assert_that(Fx.mul(-1500, 2000)).is_equal(-3000)
+	assert_that(Fx.mul(1, 500)).is_equal(1)      # 0.5 → 1 (0쪽 절단이면 0)
+	assert_that(Fx.mul(-1, 500)).is_equal(-1)    # -0.5 → -1
+	assert_that(Fx.mul(3, 500)).is_equal(2)      # 1.5 → 2
+	assert_that(Fx.mul(7, -200)).is_equal(-1)    # -1.4 → -1
+	assert_that(Fx.mul(0, 123456)).is_equal(0)
+
+
+func test_T0_01_div_rounds_half_away_from_zero() -> void:
+	# 두 인자 모두 Fx 스케일이다 (1000 == 1.0)
+	assert_that(Fx.div(1000, 2000)).is_equal(500)     # 1.0 / 2.0 = 0.5
+	assert_that(Fx.div(2000, 3000)).is_equal(667)     # 0.666...
+	assert_that(Fx.div(-2000, 3000)).is_equal(-667)
+	assert_that(Fx.div(1000, -3000)).is_equal(-333)
+	assert_that(Fx.div(0, 7000)).is_equal(0)
+
+
+func test_T0_02_sqrt_is_integer_floor_in_fx_scale() -> void:
+	assert_that(Fx.sqrt(0)).is_equal(0)
+	assert_that(Fx.sqrt(1000)).is_equal(1000)          # sqrt(1.0) = 1.0
+	assert_that(Fx.sqrt(4_000_000)).is_equal(63245)    # sqrt(4000) = 63.2455
+	assert_that(Fx.sqrt(-5)).is_equal(0)               # 음수는 0

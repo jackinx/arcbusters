@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="phoenix — stage 1">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<polygon points="244.6,351.6 166.6,423.1 173.4,432.9 267.4,384.4" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="284.5,293.7 168.7,261.5 163.3,274.5 267.5,334.3" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="246.0,292.0 306.0,288.0 332.0,330.0 318.0,374.0 262.0,388.0 232.0,344.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="306.0,288.0 332.0,330.0 318.0,374.0 280.0,384.0 292.0,338.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="252.0,304.0 296.0,302.0 304.0,322.0 250.0,326.0" fill="#7289D4" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="298.0,306.0 346.0,300.0 356.0,366.0 304.0,372.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="308.2,354.9 419.9,339.9 416.1,304.1 303.8,313.1" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="418.0" cy="322.0" rx="16.0" ry="25.0" transform="rotate(86.0 418.0 322.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="288.0" cy="344.0" r="26.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="288.0" cy="344.0" r="21.0" fill="#76C3D1" stroke="none" opacity="0.42"/>
+<circle cx="288.0" cy="344.0" r="11.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="235.0,310.0 245.0,310.0 245.0,234.0 235.0,234.0" fill="#7289D4" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="245.0,236.0 302.0,245.0 302.0,269.0 245.0,278.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</svg>

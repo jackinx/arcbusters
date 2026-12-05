@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tesla — stage 1">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<rect x="168.0" y="386.0" width="176.0" height="58.0" rx="8.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="210.0,344.0 298.0,344.0 288.0,386.0 220.0,386.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="224.0,392.0 220.0,336.0 232.0,292.0 290.0,292.0 302.0,336.0 298.0,392.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="262.0,292.0 290.0,292.0 302.0,336.0 298.0,392.0 268.0,392.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="238.0,340.0 250.0,336.0 262.0,300.0 250.0,296.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="267.7,302.0 303.8,191.3 296.2,188.7 256.3,298.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="327.0,190.5 309.3,190.2 299.5,205.0 299.8,187.3 285.0,177.5 302.7,177.8 312.5,163.0 312.2,180.7" fill="#9A5CFF" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="261.0" cy="352.0" r="22.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="261.0" cy="352.0" r="11.0" fill="#76C3D1" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="321.0,422.0 331.0,422.0 331.0,300.0 321.0,300.0" fill="#7289D4" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="331.0,302.0 388.0,311.0 388.0,335.0 331.0,344.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</svg>

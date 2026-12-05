@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="moldy — stage 1">
+<!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
+<rect x="126.0" y="372.0" width="172.0" height="60.0" rx="26.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<rect x="304.0" y="380.0" width="84.0" height="48.0" rx="20.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="134.0,292.0 330.0,292.0 346.0,378.0 116.0,378.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="296.0,292.0 330.0,292.0 346.0,378.0 300.0,378.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="150.0,300.0 300.0,300.0 306.0,318.0 144.0,318.0" fill="#7289D4" stroke="#14171F" stroke-width="9.00"/>
+<rect x="96.0" y="258.0" width="62.0" height="104.0" rx="22.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<rect x="104.0" y="268.0" width="46.0" height="12.0" rx="6.0" fill="#7289D4" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="190.0,292.0 204.0,292.0 202.0,250.0 188.0,250.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="172.0,236.0 216.0,236.0 214.0,254.0 174.0,254.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="313.9,391.7 451.5,353.0 452.5,343.0 326.1,276.3" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="314.0,398.0 336.0,400.0 336.0,268.0 314.0,270.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="372.1,298.4 372.1,378.6 398.0,341.6" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="246.0" cy="330.0" r="26.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="246.0" cy="330.0" r="21.0" fill="#76C3D1" stroke="none" opacity="0.42"/>
+<circle cx="246.0" cy="330.0" r="11.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="147.0,292.0 157.0,292.0 157.0,210.0 147.0,210.0" fill="#474B71" stroke="#14171F" stroke-width="7.20"/>
+<polygon points="157.0,212.0 214.0,221.0 214.0,245.0 157.0,254.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+</svg>
