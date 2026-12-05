@@ -44,9 +44,12 @@ fi
   case "$ROLE" in
     pm)
       echo "## 최근 QA 리뷰"
-      for f in $(ls -1t docs/reviews/*.md 2>/dev/null | head -2); do echo "### $f"; sed -n '1,80p' "$f"; echo; done
+      for f in $(ls -1t docs/muse/out/*.md 2>/dev/null | head -2); do echo "### $f"; sed -n '1,80p' "$f"; echo; done
       ;;
     spec)
+      echo "## 최신 스프린트"
+      sed -n '1,120p' "$(ls -1t docs/instinct/out/*.md 2>/dev/null | head -1)" 2>/dev/null
+      echo
       echo "## 유닛 수치 (data/units.json)"
       echo '```json'; cat data/units.json 2>/dev/null; echo '```'
       echo

@@ -20,6 +20,12 @@ if [ "$status" -ne 0 ]; then
   exit "$status"
 fi
 
+echo "== gate: roles =="
+if ! python3 tools/check_roles.py; then
+  echo "!! 역할 폴더 불일치 — tools/sync_role_folders.sh 실행 후 커밋"
+  exit 1
+fi
+
 echo "== gate: assets =="
 if [ -f tools/check_assets.py ]; then python3 tools/check_assets.py || exit 1; fi
 

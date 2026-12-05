@@ -28,10 +28,10 @@
 
 | 역할 | 하는 일 | 쓰는 파일(소유) | 읽는 파일 | 산출물 형식 |
 |---|---|---|---|---|
-| **Instinct (PM)** | 우선순위, 스프린트 목표, 인수 조건 | `docs/sprints/S##.md` | `00_MASTER_PLAN`, `reviews/` | 목표 3개 + 인수 조건 + 하지 않을 것 |
-| **ChatGPT (기획)** | 유닛·모드·경제·온보딩 스펙 | `docs/specs/*.md` | `sprints/`, `units.json` | 수치 표 + 엣지케이스 + 금지사항 |
-| **Gemini (디자인)** | 컨셉·팔레트·배경·음악 프롬프트 | `art/briefs/*.md`, `art/bg_concept/*` | `06_UNIT_ROSTER`, `05_LOD` | 프롬프트 + 레퍼런스 + 티어별 예산 준수 |
-| **Muse (QA)** | 반박 리뷰, 재현 절차, 회귀 목록 | `docs/reviews/R##.md` | 스펙, 코드, 테스트 로그 | 실패 재현 + 기대/실제 + 심각도 |
+| **Instinct (PM)** | 우선순위, 스프린트 목표, 인수 조건 | `docs/instinct/out/S##.md` + `docs/progress/STATUS.md` | `00_MASTER_PLAN`, `muse/out/` | 목표 3개 + 인수 조건 + 하지 않을 것 |
+| **ChatGPT (기획)** | 유닛·모드·경제·온보딩 스펙 | `docs/chatgpt/out/spec_*.md` | `instinct/out/`, `units.json` | 수치 표 + 엣지케이스 + 금지사항 |
+| **Gemini (디자인)** | 컨셉·팔레트·배경·음악 프롬프트 | `docs/gemini/out/brief_*.md` | `06_UNIT_ROSTER`, `05_LOD` | 프롬프트 + 레퍼런스 + 티어별 예산 준수 |
+| **Muse (QA)** | 반박 리뷰, 재현 절차, 회귀 목록 | `docs/muse/out/R##.md` | 스펙, 코드, 테스트 로그 | 실패 재현 + 기대/실제 + 심각도 |
 | **Hermes (구현)** | TDD 구현, 게이트, APK, 오케스트레이션 | `core/`, `tests/`, `data/`, `docs/0x` | 전부 | 커밋 + 테스트 수 + 태그 |
 
 **한 파일의 작성자는 항상 1명.** 읽기는 자유, 쓰기는 소유자만. 이 규칙이 없으면 5개 AI가 같은 문서를 동시에 덮어쓴다.
@@ -39,12 +39,12 @@
 ## 3. 한 사이클 (스프린트 = 2주)
 
 ```
-S-1  Instinct  → docs/sprints/S07.md          "이번 스프린트: 지형 파괴 + 볼케이노"
-S0   ChatGPT   → docs/specs/terrain_v2.md     수치·엣지케이스 확정
-S1   Gemini    → art/briefs/bg_volcano.md     배경 컨셉 + 티어별 예산
-S2   Hermes    → core/sim/terrain.gd + tests   RED→GREEN, gate.sh 통과
-S3   Muse      → docs/reviews/R07.md          반박 리뷰 (실패 재현 우선)
-S4   Hermes    → 수정 + 태그 v0.1.x           게이트 통과 시 APK
+S-1  Instinct  → docs/instinct/out/S07.md       "이번 스프린트: 지형 파괴 + 볼케이노"
+S0   ChatGPT   → docs/chatgpt/out/spec_terrain_v2.md   수치·엣지케이스 확정
+S1   Gemini    → docs/gemini/out/brief_bg_volcano.md   배경 컨셉 + 티어별 예산
+S2   Hermes    → core/sim/terrain.gd + tests    RED→GREEN, gate.sh 통과
+S3   Muse      → docs/muse/out/R07.md            반박 리뷰 (실패 재현 우선)
+S4   Hermes    → 수정 + 태그 v0.1.x              게이트 통과 시 APK
 ```
 
 각 단계의 **입력은 앞 단계 파일 하나**다. 대화 기록을 넘길 필요가 없다.

@@ -19,7 +19,7 @@ inputs: [<이 문서를 만들 때 읽은 파일>]
 
 ## 템플릿
 
-### PM — `docs/sprints/S##.md`
+### PM — `docs/instinct/out/S##.md`
 ```markdown
 ---
 id: S08
@@ -36,7 +36,7 @@ inputs: [docs/00_MASTER_PLAN_v2.md, docs/reviews/R07.md]
 ## 결정 요청 (≤3)
 ```
 
-### 기획 — `docs/specs/<주제>.md`
+### 기획 — `docs/chatgpt/out/spec_<주제>.md`
 ```markdown
 ---
 id: spec-terrain-v2
@@ -53,7 +53,7 @@ inputs: [docs/sprints/S08.md, data/units.json]
 ## 테스트 항목 (T-번호 제안)
 ```
 
-### 디자인 — `art/briefs/<주제>.md`
+### 디자인 — `docs/gemini/out/brief_<주제>.md`
 ```markdown
 ---
 id: bg-volcano
@@ -70,7 +70,7 @@ inputs: [docs/05_GRAPHICS_LOD.md, art/PALETTE.md]
 ## 생성 프롬프트 (영문, 실명 금지)
 ```
 
-### QA — `docs/reviews/R##.md`
+### QA — `docs/muse/out/R##.md`
 ```markdown
 ---
 id: R08

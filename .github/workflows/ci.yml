@@ -39,6 +39,9 @@ jobs:
       - name: Import resources
         run: $GODOT_BIN --headless --path . --import
 
+      - name: Role folder integrity
+        run: python3 tools/check_roles.py
+
       - name: Run GdUnit4
         run: |
           set -o pipefail
