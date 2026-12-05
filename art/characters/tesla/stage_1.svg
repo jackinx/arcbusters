@@ -1,16 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tesla - stage 1">
 <!-- ArcBusters character art. 512x512, transparent background, flat shading, ink outline. -->
 <g transform="translate(0 -2)">
-<rect x="168.0" y="386.0" width="176.0" height="58.0" rx="8.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="210.0,344.0 298.0,344.0 288.0,386.0 220.0,386.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<rect x="152.0" y="392.0" width="208.0" height="50.0" rx="16.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<rect x="170.0" y="380.0" width="172.0" height="20.0" rx="8.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="164.0,392.0 196.0,392.0 190.0,442.0 172.0,442.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="316.0,392.0 348.0,392.0 342.0,442.0 324.0,442.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="224.0,392.0 220.0,336.0 232.0,292.0 290.0,292.0 302.0,336.0 298.0,392.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="262.0,292.0 290.0,292.0 302.0,336.0 298.0,392.0 268.0,392.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="238.0,340.0 250.0,336.0 262.0,300.0 250.0,296.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="267.7,302.0 303.8,191.3 296.2,188.7 256.3,298.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="327.0,190.5 309.3,190.2 299.5,205.0 299.8,187.3 285.0,177.5 302.7,177.8 312.5,163.0 312.2,180.7" fill="#9A5CFF" stroke="#14171F" stroke-width="9.00"/>
-<circle cx="261.0" cy="352.0" r="22.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
-<circle cx="261.0" cy="352.0" r="11.0" fill="#76C3D1" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="261.0" cy="354.0" rx="62.0" ry="13.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="261.0" cy="326.0" rx="70.0" ry="13.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="261.0" cy="298.0" rx="62.0" ry="13.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="251.8,290.6 202.4,197.1 189.6,202.9 228.2,301.4" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="295.8,301.4 334.4,202.9 321.6,197.1 272.2,290.6" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="196.0" cy="200.0" r="13.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="328.0" cy="200.0" r="13.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="262.0" cy="176.0" r="44.0" fill="#76C3D1" stroke="none" opacity="0.30"/>
+<circle cx="262.0" cy="176.0" r="32.0" fill="#9A5CFF" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="254.0" cy="166.0" r="10.0" fill="#DFFBFF" stroke="none" opacity="0.85"/>
+<rect x="247.0" y="338.0" width="28.0" height="46.0" rx="7.0" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
+<rect x="252.0" y="343.0" width="18.0" height="9.0" rx="3.0" fill="#76C3D1" stroke="#14171F" stroke-width="9.00" opacity="0.95"/>
 <polygon points="321.0,422.0 331.0,422.0 331.0,300.0 321.0,300.0" fill="#7289D4" stroke="#14171F" stroke-width="7.20"/>
-<polygon points="331.0,302.0 388.0,311.0 388.0,335.0 331.0,344.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+<polygon points="331.0,300.0 356.6,296.0 388.0,308.0 380.0,323.9 390.0,346.0 353.8,340.0 331.0,350.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+<circle cx="359.5" cy="324.0" r="8.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+<g id="scrap">
+<polygon points="200.0,402.0 250.0,398.0 254.0,418.0 242.0,430.0 204.0,430.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="264.0,406.0 298.0,402.0 300.0,416.0 266.0,420.0" fill="#5A3B2A" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="212.0" cy="412.0" r="7.0" fill="#5A3B2A" stroke="#14171F" stroke-width="5.40"/>
+<circle cx="240.0" cy="424.0" r="7.0" fill="#5A3B2A" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </g>
 </svg>

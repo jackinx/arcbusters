@@ -3,18 +3,25 @@
 <g transform="translate(0 -4)">
 <polygon points="100.0,386.0 172.0,386.0 160.0,444.0 110.0,444.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="336.0,386.0 404.0,386.0 394.0,444.0 344.0,444.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="120.0,402.0 120.0,300.0 146.0,292.0 176.0,262.0 206.0,292.0 250.0,286.0 300.0,300.0 380.0,300.0 380.0,402.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="120.0,402.0 120.0,276.0 132.0,276.0 132.0,238.0 180.0,238.0 180.0,276.0 212.0,276.0 212.0,226.0 272.0,226.0 272.0,276.0 310.0,276.0 310.0,244.0 364.0,244.0 364.0,276.0 380.0,276.0 380.0,402.0" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="306.0,276.0 380.0,276.0 380.0,402.0 310.0,402.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="132.0,288.0 368.0,288.0 368.0,308.0 132.0,308.0" fill="#7289D4" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="124.0,358.0 376.0,358.0 376.0,376.0 124.0,376.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="84.0,288.0 128.0,274.0 144.0,404.0 96.0,416.0" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="92.0,298.0 120.0,288.0 128.0,346.0 98.0,354.0" fill="#7289D4" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="336.0,350.7 394.4,355.8 401.6,304.2 344.0,293.3" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
-<polygon points="386.7,359.6 405.2,359.6 414.8,302.4 397.3,296.4" fill="#474B71" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="325.9,329.8 407.4,342.8 416.6,249.2 334.1,246.2" fill="#5567B2" stroke="#14171F" stroke-width="9.00"/>
+<ellipse cx="408.0" cy="296.0" rx="12.0" ry="44.0" transform="rotate(0.0 408.0 296.0)" fill="#0E1016" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="244.0" cy="350.0" r="30.0" fill="#101318" stroke="#14171F" stroke-width="9.00"/>
 <circle cx="244.0" cy="350.0" r="25.0" fill="#76C3D1" stroke="none" opacity="0.42"/>
 <circle cx="244.0" cy="350.0" r="12.0" fill="#DFFBFF" stroke="#14171F" stroke-width="9.00"/>
 <polygon points="135.0,276.0 145.0,276.0 145.0,210.0 135.0,210.0" fill="#7289D4" stroke="#14171F" stroke-width="7.20"/>
-<polygon points="145.0,212.0 202.0,221.0 202.0,245.0 145.0,254.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+<polygon points="145.0,210.0 170.7,206.0 202.0,218.0 194.0,233.9 204.0,256.0 167.8,250.0 145.0,260.0" fill="#5567B2" stroke="#14171F" stroke-width="8.10"/>
+<circle cx="173.5" cy="234.0" r="8.0" fill="#BFEFFF" stroke="#14171F" stroke-width="5.40"/>
+<g id="scrap">
+<polygon points="150.0,312.0 206.0,306.0 210.0,328.0 200.0,340.0 154.0,342.0" fill="#8A6248" stroke="#14171F" stroke-width="9.00"/>
+<polygon points="150.0,382.0 212.0,376.0 214.0,392.0 152.0,398.0" fill="#5A3B2A" stroke="#14171F" stroke-width="9.00"/>
+<circle cx="162.0" cy="318.0" r="7.0" fill="#5A3B2A" stroke="#14171F" stroke-width="5.40"/>
+<circle cx="196.0" cy="330.0" r="7.0" fill="#5A3B2A" stroke="#14171F" stroke-width="5.40"/>
+</g>
 </g>
 </svg>
