@@ -1,0 +1,1610 @@
+{
+  "cases": [
+    {
+      "damage_count": 1,
+      "hash": 539525936,
+      "hit": true,
+      "id": 0,
+      "impact_x": 155564,
+      "impact_y": 493804
+    },
+    {
+      "damage_count": 1,
+      "hash": 975703940,
+      "hit": true,
+      "id": 1,
+      "impact_x": 177546,
+      "impact_y": 458275
+    },
+    {
+      "damage_count": 0,
+      "hash": 582807472,
+      "hit": true,
+      "id": 2,
+      "impact_x": 175025,
+      "impact_y": 494680
+    },
+    {
+      "damage_count": 0,
+      "hash": 1856016406,
+      "hit": true,
+      "id": 3,
+      "impact_x": 223893,
+      "impact_y": 533080
+    },
+    {
+      "damage_count": 0,
+      "hash": 1600425255,
+      "hit": true,
+      "id": 4,
+      "impact_x": 196466,
+      "impact_y": 493743
+    },
+    {
+      "damage_count": 0,
+      "hash": 3082426773,
+      "hit": true,
+      "id": 5,
+      "impact_x": 260007,
+      "impact_y": 472227
+    },
+    {
+      "damage_count": 0,
+      "hash": 3908595476,
+      "hit": true,
+      "id": 6,
+      "impact_x": 222718,
+      "impact_y": 493836
+    },
+    {
+      "damage_count": 0,
+      "hash": 3723789203,
+      "hit": true,
+      "id": 7,
+      "impact_x": 252442,
+      "impact_y": 459235
+    },
+    {
+      "damage_count": 0,
+      "hash": 2860500619,
+      "hit": true,
+      "id": 8,
+      "impact_x": 254240,
+      "impact_y": 494312
+    },
+    {
+      "damage_count": 0,
+      "hash": 3382603965,
+      "hit": true,
+      "id": 9,
+      "impact_x": 319816,
+      "impact_y": 517061
+    },
+    {
+      "damage_count": 0,
+      "hash": 1338747877,
+      "hit": true,
+      "id": 10,
+      "impact_x": 285442,
+      "impact_y": 494245
+    },
+    {
+      "damage_count": 0,
+      "hash": 2466210757,
+      "hit": true,
+      "id": 11,
+      "impact_x": 316582,
+      "impact_y": 454723
+    },
+    {
+      "damage_count": 0,
+      "hash": 664278285,
+      "hit": true,
+      "id": 12,
+      "impact_x": 325188,
+      "impact_y": 493516
+    },
+    {
+      "damage_count": 0,
+      "hash": 3379161396,
+      "hit": true,
+      "id": 13,
+      "impact_x": 383821,
+      "impact_y": 525767
+    },
+    {
+      "damage_count": 0,
+      "hash": 2425155320,
+      "hit": true,
+      "id": 14,
+      "impact_x": 370506,
+      "impact_y": 493867
+    },
+    {
+      "damage_count": 0,
+      "hash": 713379783,
+      "hit": true,
+      "id": 15,
+      "impact_x": 399897,
+      "impact_y": 426285
+    },
+    {
+      "damage_count": 0,
+      "hash": 3713992184,
+      "hit": true,
+      "id": 16,
+      "impact_x": 420600,
+      "impact_y": 493755
+    },
+    {
+      "damage_count": 0,
+      "hash": 3818964856,
+      "hit": true,
+      "id": 17,
+      "impact_x": 392092,
+      "impact_y": 409840
+    },
+    {
+      "damage_count": 0,
+      "hash": 2736292598,
+      "hit": true,
+      "id": 18,
+      "impact_x": 475714,
+      "impact_y": 494335
+    },
+    {
+      "damage_count": 0,
+      "hash": 2506430330,
+      "hit": true,
+      "id": 19,
+      "impact_x": 432336,
+      "impact_y": 424260
+    },
+    {
+      "damage_count": 0,
+      "hash": 2242675035,
+      "hit": true,
+      "id": 20,
+      "impact_x": 520857,
+      "impact_y": 494019
+    },
+    {
+      "damage_count": 0,
+      "hash": 3807499508,
+      "hit": true,
+      "id": 21,
+      "impact_x": 432719,
+      "impact_y": 364260
+    },
+    {
+      "damage_count": 0,
+      "hash": 1011986267,
+      "hit": true,
+      "id": 22,
+      "impact_x": 581409,
+      "impact_y": 494321
+    },
+    {
+      "damage_count": 0,
+      "hash": 1882994479,
+      "hit": true,
+      "id": 23,
+      "impact_x": 563818,
+      "impact_y": 450143
+    },
+    {
+      "damage_count": 0,
+      "hash": 56743092,
+      "hit": true,
+      "id": 24,
+      "impact_x": 645203,
+      "impact_y": 494338
+    },
+    {
+      "damage_count": 0,
+      "hash": 3695780812,
+      "hit": true,
+      "id": 25,
+      "impact_x": 640135,
+      "impact_y": 384773
+    },
+    {
+      "damage_count": 0,
+      "hash": 640056554,
+      "hit": true,
+      "id": 26,
+      "impact_x": 709872,
+      "impact_y": 494339
+    },
+    {
+      "damage_count": 0,
+      "hash": 3188424039,
+      "hit": true,
+      "id": 27,
+      "impact_x": 688097,
+      "impact_y": 390974
+    },
+    {
+      "damage_count": 0,
+      "hash": 3628419962,
+      "hit": true,
+      "id": 28,
+      "impact_x": 781257,
+      "impact_y": 493612
+    },
+    {
+      "damage_count": 0,
+      "hash": 515986716,
+      "hit": true,
+      "id": 29,
+      "impact_x": 824687,
+      "impact_y": 483559
+    },
+    {
+      "damage_count": 0,
+      "hash": 2063423883,
+      "hit": true,
+      "id": 30,
+      "impact_x": 818286,
+      "impact_y": 494141
+    },
+    {
+      "damage_count": 0,
+      "hash": 2190190802,
+      "hit": true,
+      "id": 31,
+      "impact_x": 799961,
+      "impact_y": 385094
+    },
+    {
+      "damage_count": 0,
+      "hash": 3520747865,
+      "hit": true,
+      "id": 32,
+      "impact_x": 885513,
+      "impact_y": 493896
+    },
+    {
+      "damage_count": 0,
+      "hash": 1876255955,
+      "hit": true,
+      "id": 33,
+      "impact_x": 842649,
+      "impact_y": 401948
+    },
+    {
+      "damage_count": 0,
+      "hash": 1407382300,
+      "hit": true,
+      "id": 34,
+      "impact_x": 953102,
+      "impact_y": 494509
+    },
+    {
+      "damage_count": 0,
+      "hash": 717355407,
+      "hit": true,
+      "id": 35,
+      "impact_x": 1023423,
+      "impact_y": 479849
+    },
+    {
+      "damage_count": 0,
+      "hash": 3965193724,
+      "hit": true,
+      "id": 36,
+      "impact_x": 1017478,
+      "impact_y": 493583
+    },
+    {
+      "damage_count": 0,
+      "hash": 284453868,
+      "hit": true,
+      "id": 37,
+      "impact_x": 962625,
+      "impact_y": 337008
+    },
+    {
+      "damage_count": 1,
+      "hash": 2891201985,
+      "hit": true,
+      "id": 38,
+      "impact_x": 1067448,
+      "impact_y": 494177
+    },
+    {
+      "damage_count": 0,
+      "hash": 3765459255,
+      "hit": true,
+      "id": 39,
+      "impact_x": 1019909,
+      "impact_y": 423642
+    },
+    {
+      "damage_count": 1,
+      "hash": 2826354299,
+      "hit": true,
+      "id": 40,
+      "impact_x": 1075427,
+      "impact_y": 493928
+    },
+    {
+      "damage_count": 0,
+      "hash": 2933156674,
+      "hit": false,
+      "id": 41,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 2,
+      "hash": 279847061,
+      "hit": true,
+      "id": 42,
+      "impact_x": 1123814,
+      "impact_y": 493648
+    },
+    {
+      "damage_count": 0,
+      "hash": 3590751811,
+      "hit": false,
+      "id": 43,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 0,
+      "hash": 762910027,
+      "hit": false,
+      "id": 44,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 1,
+      "hash": 3223225011,
+      "hit": true,
+      "id": 45,
+      "impact_x": 154139,
+      "impact_y": 420634
+    },
+    {
+      "damage_count": 1,
+      "hash": 1240830376,
+      "hit": true,
+      "id": 46,
+      "impact_x": 162273,
+      "impact_y": 493587
+    },
+    {
+      "damage_count": 0,
+      "hash": 4034432209,
+      "hit": true,
+      "id": 47,
+      "impact_x": 171983,
+      "impact_y": 466258
+    },
+    {
+      "damage_count": 1,
+      "hash": 2173264406,
+      "hit": true,
+      "id": 48,
+      "impact_x": 177917,
+      "impact_y": 494574
+    },
+    {
+      "damage_count": 1,
+      "hash": 3212080761,
+      "hit": true,
+      "id": 49,
+      "impact_x": 183129,
+      "impact_y": 498444
+    },
+    {
+      "damage_count": 0,
+      "hash": 403202281,
+      "hit": true,
+      "id": 50,
+      "impact_x": 186762,
+      "impact_y": 494686
+    },
+    {
+      "damage_count": 0,
+      "hash": 3667870269,
+      "hit": true,
+      "id": 51,
+      "impact_x": 190564,
+      "impact_y": 441202
+    },
+    {
+      "damage_count": 0,
+      "hash": 4232738549,
+      "hit": true,
+      "id": 52,
+      "impact_x": 198404,
+      "impact_y": 493860
+    },
+    {
+      "damage_count": 0,
+      "hash": 767665488,
+      "hit": true,
+      "id": 53,
+      "impact_x": 216038,
+      "impact_y": 534445
+    },
+    {
+      "damage_count": 1,
+      "hash": 1115939439,
+      "hit": true,
+      "id": 54,
+      "impact_x": 211473,
+      "impact_y": 494525
+    },
+    {
+      "damage_count": 0,
+      "hash": 2369331035,
+      "hit": true,
+      "id": 55,
+      "impact_x": 222573,
+      "impact_y": 439594
+    },
+    {
+      "damage_count": 0,
+      "hash": 264189592,
+      "hit": true,
+      "id": 56,
+      "impact_x": 223406,
+      "impact_y": 493676
+    },
+    {
+      "damage_count": 0,
+      "hash": 1901674462,
+      "hit": true,
+      "id": 57,
+      "impact_x": 273036,
+      "impact_y": 451566
+    },
+    {
+      "damage_count": 0,
+      "hash": 57102513,
+      "hit": true,
+      "id": 58,
+      "impact_x": 311627,
+      "impact_y": 493543
+    },
+    {
+      "damage_count": 0,
+      "hash": 1964919115,
+      "hit": true,
+      "id": 59,
+      "impact_x": 352619,
+      "impact_y": 485640
+    },
+    {
+      "damage_count": 0,
+      "hash": 1698321639,
+      "hit": true,
+      "id": 60,
+      "impact_x": 351136,
+      "impact_y": 493852
+    },
+    {
+      "damage_count": 0,
+      "hash": 1904494607,
+      "hit": true,
+      "id": 61,
+      "impact_x": 349585,
+      "impact_y": 431229
+    },
+    {
+      "damage_count": 0,
+      "hash": 1181283823,
+      "hit": true,
+      "id": 62,
+      "impact_x": 400703,
+      "impact_y": 493729
+    },
+    {
+      "damage_count": 0,
+      "hash": 643424842,
+      "hit": true,
+      "id": 63,
+      "impact_x": 432633,
+      "impact_y": 497221
+    },
+    {
+      "damage_count": 0,
+      "hash": 2222631265,
+      "hit": true,
+      "id": 64,
+      "impact_x": 455421,
+      "impact_y": 493846
+    },
+    {
+      "damage_count": 0,
+      "hash": 47673148,
+      "hit": true,
+      "id": 65,
+      "impact_x": 520094,
+      "impact_y": 446319
+    },
+    {
+      "damage_count": 0,
+      "hash": 3187208511,
+      "hit": true,
+      "id": 66,
+      "impact_x": 516677,
+      "impact_y": 493984
+    },
+    {
+      "damage_count": 0,
+      "hash": 2780414556,
+      "hit": true,
+      "id": 67,
+      "impact_x": 424926,
+      "impact_y": 402019
+    },
+    {
+      "damage_count": 0,
+      "hash": 90820046,
+      "hit": true,
+      "id": 68,
+      "impact_x": 584432,
+      "impact_y": 493957
+    },
+    {
+      "damage_count": 0,
+      "hash": 2824776312,
+      "hit": true,
+      "id": 69,
+      "impact_x": 536960,
+      "impact_y": 429026
+    },
+    {
+      "damage_count": 0,
+      "hash": 3002254156,
+      "hit": true,
+      "id": 70,
+      "impact_x": 642855,
+      "impact_y": 494106
+    },
+    {
+      "damage_count": 0,
+      "hash": 2560653956,
+      "hit": true,
+      "id": 71,
+      "impact_x": 472982,
+      "impact_y": 345409
+    },
+    {
+      "damage_count": 0,
+      "hash": 4267209084,
+      "hit": true,
+      "id": 72,
+      "impact_x": 719042,
+      "impact_y": 493597
+    },
+    {
+      "damage_count": 0,
+      "hash": 975370637,
+      "hit": true,
+      "id": 73,
+      "impact_x": 639776,
+      "impact_y": 418321
+    },
+    {
+      "damage_count": 0,
+      "hash": 2549457932,
+      "hit": true,
+      "id": 74,
+      "impact_x": 797975,
+      "impact_y": 494114
+    },
+    {
+      "damage_count": 0,
+      "hash": 3007092366,
+      "hit": true,
+      "id": 75,
+      "impact_x": 950495,
+      "impact_y": 524145
+    },
+    {
+      "damage_count": 0,
+      "hash": 3403164748,
+      "hit": true,
+      "id": 76,
+      "impact_x": 884269,
+      "impact_y": 493541
+    },
+    {
+      "damage_count": 0,
+      "hash": 1378155865,
+      "hit": true,
+      "id": 77,
+      "impact_x": 800304,
+      "impact_y": 367480
+    },
+    {
+      "damage_count": 0,
+      "hash": 1868257161,
+      "hit": true,
+      "id": 78,
+      "impact_x": 944347,
+      "impact_y": 493887
+    },
+    {
+      "damage_count": 0,
+      "hash": 1684390196,
+      "hit": true,
+      "id": 79,
+      "impact_x": 913036,
+      "impact_y": 407537
+    },
+    {
+      "damage_count": 1,
+      "hash": 3156583670,
+      "hit": true,
+      "id": 80,
+      "impact_x": 1029471,
+      "impact_y": 493532
+    },
+    {
+      "damage_count": 1,
+      "hash": 2677738994,
+      "hit": true,
+      "id": 81,
+      "impact_x": 1102865,
+      "impact_y": 473495
+    },
+    {
+      "damage_count": 1,
+      "hash": 3683540806,
+      "hit": true,
+      "id": 82,
+      "impact_x": 1119063,
+      "impact_y": 493638
+    },
+    {
+      "damage_count": 1,
+      "hash": 3828382396,
+      "hit": true,
+      "id": 83,
+      "impact_x": 1134396,
+      "impact_y": 462743
+    },
+    {
+      "damage_count": 1,
+      "hash": 2089539037,
+      "hit": true,
+      "id": 84,
+      "impact_x": 1209715,
+      "impact_y": 494088
+    },
+    {
+      "damage_count": 1,
+      "hash": 2959967396,
+      "hit": true,
+      "id": 85,
+      "impact_x": 1252106,
+      "impact_y": 413357
+    },
+    {
+      "damage_count": 0,
+      "hash": 1515123137,
+      "hit": false,
+      "id": 86,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 0,
+      "hash": 4258921001,
+      "hit": true,
+      "id": 87,
+      "impact_x": 1272426,
+      "impact_y": 379608
+    },
+    {
+      "damage_count": 0,
+      "hash": 1967956261,
+      "hit": false,
+      "id": 88,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 0,
+      "hash": 3405150569,
+      "hit": false,
+      "id": 89,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 2,
+      "hash": 562173386,
+      "hit": true,
+      "id": 90,
+      "impact_x": 173820,
+      "impact_y": 495184
+    },
+    {
+      "damage_count": 1,
+      "hash": 3106617713,
+      "hit": true,
+      "id": 91,
+      "impact_x": 184343,
+      "impact_y": 447738
+    },
+    {
+      "damage_count": 0,
+      "hash": 2957609613,
+      "hit": true,
+      "id": 92,
+      "impact_x": 192855,
+      "impact_y": 494197
+    },
+    {
+      "damage_count": 0,
+      "hash": 3538136036,
+      "hit": true,
+      "id": 93,
+      "impact_x": 223638,
+      "impact_y": 533634
+    },
+    {
+      "damage_count": 0,
+      "hash": 3623054090,
+      "hit": true,
+      "id": 94,
+      "impact_x": 214395,
+      "impact_y": 493946
+    },
+    {
+      "damage_count": 0,
+      "hash": 1008312079,
+      "hit": true,
+      "id": 95,
+      "impact_x": 244285,
+      "impact_y": 465140
+    },
+    {
+      "damage_count": 0,
+      "hash": 352443027,
+      "hit": true,
+      "id": 96,
+      "impact_x": 237971,
+      "impact_y": 493584
+    },
+    {
+      "damage_count": 0,
+      "hash": 867070627,
+      "hit": true,
+      "id": 97,
+      "impact_x": 246903,
+      "impact_y": 460153
+    },
+    {
+      "damage_count": 0,
+      "hash": 1877545779,
+      "hit": true,
+      "id": 98,
+      "impact_x": 255963,
+      "impact_y": 494828
+    },
+    {
+      "damage_count": 0,
+      "hash": 788918480,
+      "hit": true,
+      "id": 99,
+      "impact_x": 287184,
+      "impact_y": 530716
+    },
+    {
+      "damage_count": 0,
+      "hash": 3108004621,
+      "hit": true,
+      "id": 100,
+      "impact_x": 276728,
+      "impact_y": 493792
+    },
+    {
+      "damage_count": 0,
+      "hash": 3114930464,
+      "hit": true,
+      "id": 101,
+      "impact_x": 286576,
+      "impact_y": 443466
+    },
+    {
+      "damage_count": 0,
+      "hash": 3599996259,
+      "hit": true,
+      "id": 102,
+      "impact_x": 301247,
+      "impact_y": 494131
+    },
+    {
+      "damage_count": 0,
+      "hash": 2667248146,
+      "hit": true,
+      "id": 103,
+      "impact_x": 330360,
+      "impact_y": 533425
+    },
+    {
+      "damage_count": 0,
+      "hash": 1990204667,
+      "hit": true,
+      "id": 104,
+      "impact_x": 324349,
+      "impact_y": 493614
+    },
+    {
+      "damage_count": 0,
+      "hash": 3854915557,
+      "hit": true,
+      "id": 105,
+      "impact_x": 343941,
+      "impact_y": 447450
+    },
+    {
+      "damage_count": 0,
+      "hash": 1982584872,
+      "hit": true,
+      "id": 106,
+      "impact_x": 347320,
+      "impact_y": 494174
+    },
+    {
+      "damage_count": 0,
+      "hash": 2812928457,
+      "hit": true,
+      "id": 107,
+      "impact_x": 315430,
+      "impact_y": 422628
+    },
+    {
+      "damage_count": 0,
+      "hash": 3601942956,
+      "hit": true,
+      "id": 108,
+      "impact_x": 341221,
+      "impact_y": 494208
+    },
+    {
+      "damage_count": 0,
+      "hash": 3674410718,
+      "hit": true,
+      "id": 109,
+      "impact_x": 348875,
+      "impact_y": 494001
+    },
+    {
+      "damage_count": 0,
+      "hash": 1460998647,
+      "hit": true,
+      "id": 110,
+      "impact_x": 358807,
+      "impact_y": 494395
+    },
+    {
+      "damage_count": 0,
+      "hash": 3252678580,
+      "hit": true,
+      "id": 111,
+      "impact_x": 355061,
+      "impact_y": 425993
+    },
+    {
+      "damage_count": 0,
+      "hash": 224091239,
+      "hit": true,
+      "id": 112,
+      "impact_x": 365799,
+      "impact_y": 494171
+    },
+    {
+      "damage_count": 0,
+      "hash": 924309192,
+      "hit": true,
+      "id": 113,
+      "impact_x": 448303,
+      "impact_y": 477890
+    },
+    {
+      "damage_count": 0,
+      "hash": 1727723085,
+      "hit": true,
+      "id": 114,
+      "impact_x": 513474,
+      "impact_y": 493779
+    },
+    {
+      "damage_count": 0,
+      "hash": 3231333347,
+      "hit": true,
+      "id": 115,
+      "impact_x": 536096,
+      "impact_y": 422945
+    },
+    {
+      "damage_count": 0,
+      "hash": 2262227840,
+      "hit": true,
+      "id": 116,
+      "impact_x": 584280,
+      "impact_y": 493747
+    },
+    {
+      "damage_count": 0,
+      "hash": 1028634495,
+      "hit": true,
+      "id": 117,
+      "impact_x": 410006,
+      "impact_y": 406447
+    },
+    {
+      "damage_count": 0,
+      "hash": 4183435965,
+      "hit": true,
+      "id": 118,
+      "impact_x": 653594,
+      "impact_y": 493773
+    },
+    {
+      "damage_count": 0,
+      "hash": 4113976150,
+      "hit": true,
+      "id": 119,
+      "impact_x": 560409,
+      "impact_y": 418514
+    },
+    {
+      "damage_count": 0,
+      "hash": 3666711928,
+      "hit": true,
+      "id": 120,
+      "impact_x": 737365,
+      "impact_y": 493962
+    },
+    {
+      "damage_count": 0,
+      "hash": 520256091,
+      "hit": true,
+      "id": 121,
+      "impact_x": 472498,
+      "impact_y": 349127
+    },
+    {
+      "damage_count": 0,
+      "hash": 4103284578,
+      "hit": true,
+      "id": 122,
+      "impact_x": 827401,
+      "impact_y": 493755
+    },
+    {
+      "damage_count": 0,
+      "hash": 3133027370,
+      "hit": true,
+      "id": 123,
+      "impact_x": 743812,
+      "impact_y": 423144
+    },
+    {
+      "damage_count": 0,
+      "hash": 4079281999,
+      "hit": true,
+      "id": 124,
+      "impact_x": 925596,
+      "impact_y": 494143
+    },
+    {
+      "damage_count": 1,
+      "hash": 363283497,
+      "hit": true,
+      "id": 125,
+      "impact_x": 1082676,
+      "impact_y": 505440
+    },
+    {
+      "damage_count": 1,
+      "hash": 3982473573,
+      "hit": true,
+      "id": 126,
+      "impact_x": 1028668,
+      "impact_y": 493599
+    },
+    {
+      "damage_count": 0,
+      "hash": 3539860558,
+      "hit": true,
+      "id": 127,
+      "impact_x": 820439,
+      "impact_y": 343565
+    },
+    {
+      "damage_count": 1,
+      "hash": 3158796646,
+      "hit": true,
+      "id": 128,
+      "impact_x": 1109623,
+      "impact_y": 493544
+    },
+    {
+      "damage_count": 1,
+      "hash": 2733845221,
+      "hit": true,
+      "id": 129,
+      "impact_x": 1093295,
+      "impact_y": 424797
+    },
+    {
+      "damage_count": 1,
+      "hash": 3628124965,
+      "hit": true,
+      "id": 130,
+      "impact_x": 1219016,
+      "impact_y": 493893
+    },
+    {
+      "damage_count": 1,
+      "hash": 2254059969,
+      "hit": true,
+      "id": 131,
+      "impact_x": 1234014,
+      "impact_y": 415603
+    },
+    {
+      "damage_count": 0,
+      "hash": 2332878197,
+      "hit": false,
+      "id": 132,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 0,
+      "hash": 4072912737,
+      "hit": false,
+      "id": 133,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 0,
+      "hash": 1113668320,
+      "hit": false,
+      "id": 134,
+      "impact_x": -1,
+      "impact_y": -1
+    },
+    {
+      "damage_count": 1,
+      "hash": 1468850048,
+      "hit": true,
+      "id": 135,
+      "impact_x": 171239,
+      "impact_y": 412493
+    },
+    {
+      "damage_count": 1,
+      "hash": 3916236343,
+      "hit": true,
+      "id": 136,
+      "impact_x": 199309,
+      "impact_y": 494696
+    },
+    {
+      "damage_count": 0,
+      "hash": 3116785124,
+      "hit": true,
+      "id": 137,
+      "impact_x": 202663,
+      "impact_y": 465646
+    },
+    {
+      "damage_count": 1,
+      "hash": 1693390266,
+      "hit": true,
+      "id": 138,
+      "impact_x": 219037,
+      "impact_y": 494288
+    },
+    {
+      "damage_count": 0,
+      "hash": 1015695821,
+      "hit": true,
+      "id": 139,
+      "impact_x": 257096,
+      "impact_y": 514404
+    },
+    {
+      "damage_count": 0,
+      "hash": 762300854,
+      "hit": true,
+      "id": 140,
+      "impact_x": 245383,
+      "impact_y": 493565
+    },
+    {
+      "damage_count": 0,
+      "hash": 81437934,
+      "hit": true,
+      "id": 141,
+      "impact_x": 260523,
+      "impact_y": 447810
+    },
+    {
+      "damage_count": 0,
+      "hash": 2026444586,
+      "hit": true,
+      "id": 142,
+      "impact_x": 276475,
+      "impact_y": 494476
+    },
+    {
+      "damage_count": 0,
+      "hash": 2455051889,
+      "hit": true,
+      "id": 143,
+      "impact_x": 318540,
+      "impact_y": 529692
+    },
+    {
+      "damage_count": 0,
+      "hash": 426220268,
+      "hit": true,
+      "id": 144,
+      "impact_x": 310250,
+      "impact_y": 494796
+    },
+    {
+      "damage_count": 0,
+      "hash": 2135488016,
+      "hit": true,
+      "id": 145,
+      "impact_x": 343455,
+      "impact_y": 447855
+    },
+    {
+      "damage_count": 0,
+      "hash": 3357175846,
+      "hit": true,
+      "id": 146,
+      "impact_x": 337207,
+      "impact_y": 494431
+    },
+    {
+      "damage_count": 0,
+      "hash": 3549259231,
+      "hit": true,
+      "id": 147,
+      "impact_x": 312325,
+      "impact_y": 421662
+    },
+    {
+      "damage_count": 0,
+      "hash": 797868812,
+      "hit": true,
+      "id": 148,
+      "impact_x": 368338,
+      "impact_y": 493674
+    },
+    {
+      "damage_count": 0,
+      "hash": 1859899816,
+      "hit": true,
+      "id": 149,
+      "impact_x": 375703,
+      "impact_y": 459064
+    },
+    {
+      "damage_count": 0,
+      "hash": 3731161847,
+      "hit": true,
+      "id": 150,
+      "impact_x": 405172,
+      "impact_y": 494637
+    },
+    {
+      "damage_count": 0,
+      "hash": 3738865838,
+      "hit": true,
+      "id": 151,
+      "impact_x": 392590,
+      "impact_y": 402134
+    },
+    {
+      "damage_count": 0,
+      "hash": 1039403426,
+      "hit": true,
+      "id": 152,
+      "impact_x": 441463,
+      "impact_y": 493699
+    },
+    {
+      "damage_count": 0,
+      "hash": 1214037218,
+      "hit": true,
+      "id": 153,
+      "impact_x": 450979,
+      "impact_y": 474587
+    },
+    {
+      "damage_count": 0,
+      "hash": 4119933824,
+      "hit": true,
+      "id": 154,
+      "impact_x": 479129,
+      "impact_y": 494263
+    },
+    {
+      "damage_count": 0,
+      "hash": 1889996839,
+      "hit": true,
+      "id": 155,
+      "impact_x": 510137,
+      "impact_y": 456338
+    },
+    {
+      "damage_count": 0,
+      "hash": 1981497476,
+      "hit": true,
+      "id": 156,
+      "impact_x": 485878,
+      "impact_y": 493890
+    },
+    {
+      "damage_count": 0,
+      "hash": 2988809156,
+      "hit": true,
+      "id": 157,
+      "impact_x": 461677,
+      "impact_y": 405188
+    },
+    {
+      "damage_count": 0,
+      "hash": 643685845,
+      "hit": true,
+      "id": 158,
+      "impact_x": 522646,
+      "impact_y": 493547
+    },
+    {
+      "damage_count": 0,
+      "hash": 4182799932,
+      "hit": true,
+      "id": 159,
+      "impact_x": 504300,
+      "impact_y": 425210
+    },
+    {
+      "damage_count": 0,
+      "hash": 543648402,
+      "hit": true,
+      "id": 160,
+      "impact_x": 546271,
+      "impact_y": 494359
+    },
+    {
+      "damage_count": 0,
+      "hash": 805220005,
+      "hit": true,
+      "id": 161,
+      "impact_x": 496449,
+      "impact_y": 325048
+    },
+    {
+      "damage_count": 0,
+      "hash": 1961617930,
+      "hit": true,
+      "id": 162,
+      "impact_x": 572534,
+      "impact_y": 494605
+    },
+    {
+      "damage_count": 0,
+      "hash": 2204144139,
+      "hit": true,
+      "id": 163,
+      "impact_x": 568451,
+      "impact_y": 449759
+    },
+    {
+      "damage_count": 0,
+      "hash": 984857558,
+      "hit": true,
+      "id": 164,
+      "impact_x": 592683,
+      "impact_y": 494172
+    },
+    {
+      "damage_count": 0,
+      "hash": 123828527,
+      "hit": true,
+      "id": 165,
+      "impact_x": 593970,
+      "impact_y": 410619
+    },
+    {
+      "damage_count": 0,
+      "hash": 3573438556,
+      "hit": true,
+      "id": 166,
+      "impact_x": 552472,
+      "impact_y": 493950
+    },
+    {
+      "damage_count": 0,
+      "hash": 360765710,
+      "hit": true,
+      "id": 167,
+      "impact_x": 534471,
+      "impact_y": 404364
+    },
+    {
+      "damage_count": 0,
+      "hash": 2859744666,
+      "hit": true,
+      "id": 168,
+      "impact_x": 558928,
+      "impact_y": 493703
+    },
+    {
+      "damage_count": 0,
+      "hash": 3623496116,
+      "hit": true,
+      "id": 169,
+      "impact_x": 440887,
+      "impact_y": 419845
+    },
+    {
+      "damage_count": 0,
+      "hash": 56926205,
+      "hit": true,
+      "id": 170,
+      "impact_x": 778319,
+      "impact_y": 493562
+    },
+    {
+      "damage_count": 0,
+      "hash": 2675774829,
+      "hit": true,
+      "id": 171,
+      "impact_x": 416915,
+      "impact_y": 374638
+    },
+    {
+      "damage_count": 0,
+      "hash": 2724596327,
+      "hit": true,
+      "id": 172,
+      "impact_x": 883838,
+      "impact_y": 493593
+    },
+    {
+      "damage_count": 0,
+      "hash": 3728869046,
+      "hit": true,
+      "id": 173,
+      "impact_x": 752415,
+      "impact_y": 421958
+    },
+    {
+      "damage_count": 1,
+      "hash": 1877819613,
+      "hit": true,
+      "id": 174,
+      "impact_x": 995759,
+      "impact_y": 493818
+    },
+    {
+      "damage_count": 1,
+      "hash": 3893933743,
+      "hit": true,
+      "id": 175,
+      "impact_x": 1147880,
+      "impact_y": 482917
+    },
+    {
+      "damage_count": 1,
+      "hash": 4239953617,
+      "hit": true,
+      "id": 176,
+      "impact_x": 1094949,
+      "impact_y": 493965
+    },
+    {
+      "damage_count": 0,
+      "hash": 2234337070,
+      "hit": true,
+      "id": 177,
+      "impact_x": 816059,
+      "impact_y": 345470
+    },
+    {
+      "damage_count": 1,
+      "hash": 4091260912,
+      "hit": true,
+      "id": 178,
+      "impact_x": 1219777,
+      "impact_y": 493564
+    },
+    {
+      "damage_count": 1,
+      "hash": 1305775364,
+      "hit": true,
+      "id": 179,
+      "impact_x": 1232040,
+      "impact_y": 455431
+    },
+    {
+      "damage_count": 1,
+      "hash": 557591422,
+      "hit": true,
+      "id": 180,
+      "impact_x": 191579,
+      "impact_y": 493837
+    },
+    {
+      "damage_count": 1,
+      "hash": 3691180169,
+      "hit": true,
+      "id": 181,
+      "impact_x": 185149,
+      "impact_y": 442230
+    },
+    {
+      "damage_count": 0,
+      "hash": 23377410,
+      "hit": true,
+      "id": 182,
+      "impact_x": 214662,
+      "impact_y": 495000
+    },
+    {
+      "damage_count": 0,
+      "hash": 2551548545,
+      "hit": true,
+      "id": 183,
+      "impact_x": 248527,
+      "impact_y": 514417
+    },
+    {
+      "damage_count": 0,
+      "hash": 888973279,
+      "hit": true,
+      "id": 184,
+      "impact_x": 241310,
+      "impact_y": 494140
+    },
+    {
+      "damage_count": 0,
+      "hash": 3738558969,
+      "hit": true,
+      "id": 185,
+      "impact_x": 291386,
+      "impact_y": 481425
+    },
+    {
+      "damage_count": 0,
+      "hash": 3213832975,
+      "hit": true,
+      "id": 186,
+      "impact_x": 267696,
+      "impact_y": 494396
+    },
+    {
+      "damage_count": 0,
+      "hash": 1663242481,
+      "hit": true,
+      "id": 187,
+      "impact_x": 262744,
+      "impact_y": 457733
+    },
+    {
+      "damage_count": 0,
+      "hash": 3922988403,
+      "hit": true,
+      "id": 188,
+      "impact_x": 301418,
+      "impact_y": 494336
+    },
+    {
+      "damage_count": 0,
+      "hash": 1708122308,
+      "hit": true,
+      "id": 189,
+      "impact_x": 338497,
+      "impact_y": 505820
+    },
+    {
+      "damage_count": 0,
+      "hash": 96520218,
+      "hit": true,
+      "id": 190,
+      "impact_x": 338838,
+      "impact_y": 493979
+    },
+    {
+      "damage_count": 0,
+      "hash": 3115062604,
+      "hit": true,
+      "id": 191,
+      "impact_x": 340986,
+      "impact_y": 438842
+    },
+    {
+      "damage_count": 0,
+      "hash": 1498337187,
+      "hit": true,
+      "id": 192,
+      "impact_x": 381242,
+      "impact_y": 494451
+    },
+    {
+      "damage_count": 0,
+      "hash": 3420065068,
+      "hit": true,
+      "id": 193,
+      "impact_x": 424100,
+      "impact_y": 511789
+    },
+    {
+      "damage_count": 0,
+      "hash": 2950414741,
+      "hit": true,
+      "id": 194,
+      "impact_x": 423355,
+      "impact_y": 494330
+    },
+    {
+      "damage_count": 0,
+      "hash": 1087370814,
+      "hit": true,
+      "id": 195,
+      "impact_x": 436254,
+      "impact_y": 431951
+    },
+    {
+      "damage_count": 0,
+      "hash": 621390677,
+      "hit": true,
+      "id": 196,
+      "impact_x": 460012,
+      "impact_y": 493828
+    },
+    {
+      "damage_count": 0,
+      "hash": 4165042352,
+      "hit": true,
+      "id": 197,
+      "impact_x": 414337,
+      "impact_y": 407377
+    },
+    {
+      "damage_count": 0,
+      "hash": 1162785954,
+      "hit": true,
+      "id": 198,
+      "impact_x": 509647,
+      "impact_y": 493614
+    },
+    {
+      "damage_count": 0,
+      "hash": 1810030366,
+      "hit": true,
+      "id": 199,
+      "impact_x": 454634,
+      "impact_y": 405697
+    }
+  ],
+  "cases_source": "tests/support/golden_cases.gd :: GoldenCases.all() (RNG 미사용, 인덱스 산술)",
+  "command": "godot --headless --path . -s tools/gen_golden_ballistics.gd",
+  "count": 200,
+  "generator": "tools/gen_golden_ballistics.gd (Godot headless, SceneTree)",
+  "hash_definition": "fnv1a32(utf8) over \"trajectory_hash|impact_x,impact_y|terrain_hash|kind:id:amount,...(정렬)\"",
+  "note": "회귀 골든이다. 파이썬 독립 재현이 아니라 현재 구현이 낸 값을 고정한 것이며, 독립 검증이 아니다."
+}

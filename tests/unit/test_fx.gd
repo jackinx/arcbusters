@@ -35,3 +35,21 @@ func test_T0_02_sqrt_is_integer_floor_in_fx_scale() -> void:
 	assert_that(Fx.sqrt(1000)).is_equal(1000)          # sqrt(1.0) = 1.0
 	assert_that(Fx.sqrt(4_000_000)).is_equal(63245)    # sqrt(4000) = 63.2455
 	assert_that(Fx.sqrt(-5)).is_equal(0)               # 음수는 0
+
+
+## T0.02 골든 — tools/gen_golden.py 가 만든 tests/golden/fx_sqrt.json (0~1e6, 1000개).
+## 개수가 1000 이 아니면 실패한다 (일부만 비교하지 않는다).
+func test_T0_02_golden_sqrt_1000_cases() -> void:
+	const PATH := "res://tests/golden/fx_sqrt.json"
+	assert_that(FileAccess.file_exists(PATH)).override_failure_message("골든 파일 없음: " + PATH).is_true()
+	if not FileAccess.file_exists(PATH):
+		return
+	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var inputs: Array = doc["inputs"]
+	var expected: Array = doc["expected"]
+	assert_that(inputs.size()).override_failure_message("골든 입력이 1000개가 아님: %d" % inputs.size()).is_equal(1000)
+	assert_that(expected.size()).override_failure_message("골든 기대값이 1000개가 아님: %d" % expected.size()).is_equal(1000)
+	for i in inputs.size():
+		var v := int(inputs[i])
+		var got := Fx.sqrt(v)
+		assert_that(got).override_failure_message("sqrt(%d): %d vs 골든 %d" % [v, got, int(expected[i])]).is_equal(int(expected[i]))

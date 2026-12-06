@@ -38,3 +38,31 @@ func test_T0_05c_interpolates_between_grid_points() -> void:
 func test_T0_05d_clamps_out_of_range_angles() -> void:
 	assert_that(Trig.sin_deg(-5_000)).is_equal(0)
 	assert_that(Trig.sin_deg(200_000)).is_equal(Trig.sin_deg(90_000))
+
+
+## T0.05 골든 — tools/gen_golden.py 가 만든 tests/golden/trig.json.
+## 0.5도 격자 181개 + 격자 사이 200개. sin/cos 둘 다 전수 비교.
+func test_T0_05e_golden_trig_all_cases() -> void:
+	const PATH := "res://tests/golden/trig.json"
+	assert_that(FileAccess.file_exists(PATH)).override_failure_message("골든 파일 없음: " + PATH).is_true()
+	if not FileAccess.file_exists(PATH):
+		return
+	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var entries: Array = doc["entries"]
+	assert_that(entries.size()).override_failure_message(
+		"골든 엔트리가 381개 미만: %d" % entries.size()
+	).is_greater_equal(381)
+	var grid_seen := 0
+	for e in entries:
+		var d := int(e["deg_fx"])
+		if d % TrigLut.DEG_PER_STEP_FX == 0:
+			grid_seen += 1
+		var got_sin := Trig.sin_deg(d)
+		var got_cos := Trig.cos_deg(d)
+		assert_that(got_sin).override_failure_message(
+			"sin %d: %d vs 골든 %d" % [d, got_sin, int(e["sin"])]
+		).is_equal(int(e["sin"]))
+		assert_that(got_cos).override_failure_message(
+			"cos %d: %d vs 골든 %d" % [d, got_cos, int(e["cos"])]
+		).is_equal(int(e["cos"]))
+	assert_that(grid_seen).override_failure_message("격자점(0.5도)이 181개가 아님: %d" % grid_seen).is_equal(181)
