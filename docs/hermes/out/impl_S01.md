@@ -104,6 +104,19 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 **남은 것: `docs/progress/STATUS.md` 갱신은 PM 소유** — G1 ✅ / G2 🟡, KI-05 판정 기준 기록 부탁드립니다.
 (G1/G2 사실 근거는 이 문서와 gate 출력.)
 
+## 저장소 공개 (2026-12-06)
+
+저장소를 **public** 으로 전환했다 — 웹 AI(PM·QA·디자인)가 Drive 릴레이 없이 코드를 직접 읽을 수 있다.
+익명 접근 검증: API `200` · raw `200` · **미인증 clone 성공**.
+
+| 대상 | URL |
+|---|---|
+| 파일 | `https://raw.githubusercontent.com/jackinx/arcbusters/feat/S01-g1-sim/<path>` |
+| PR diff | `https://github.com/jackinx/arcbusters/pull/1.diff` |
+
+공개 전 점검: 시크릿 0건(전 22커밋 스캔) · 개인 신상 1건 삭제 · 로컬 경로 하드코딩 2건 환경변수화.
+**`main` 은 아직 S01 이전**이므로, 머지 전까지는 위 브랜치 경로를 쓸 것.
+
 ## 재현 명령
 
 ```bash
