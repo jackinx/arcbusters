@@ -26,10 +26,23 @@ inputs: [docs/instinct/out/S01.md, data/units.json, docs/06_UNIT_ROSTER.md, docs
 | 충돌 여유 | 0.5 | px | `TERRAIN_EPS=500` Fx; 표면 경계의 누락 방지 |
 | 물리 시간 간격 | 8 | ms | `DT_MS=8`; 결정성 및 터널링 세분화의 기준 |
 | 최대 비행 시간 | 12 | s | `MAX_FLIGHT_MS=12000`; 무한 루프 방지 |
-| 1:1 턴 제한 | 15 | s | T4.01 및 S01 인수 조건 |
+| 1:1 턴 제한 | 15 | s | T4.01 및 S01 인수 조건; KI-05 승인 기준의 분모 |
 | 1:1 유예 | +3 | s, 1회/턴 | 첫 조준 입력에서만 적용 |
 
 `crater_depth`는 현재 데이터에 고정값이 없으므로 새 밸런스 수치를 창작하지 않는다. 호출자가 전달한 깊이만 사용하고, 각 샘플의 새 높이는 `min(old_height + depth_profile, BASE_FLOOR)`로 제한한다. 깊이 값이 없거나 음수이면 파기 이벤트를 적용하지 않고 명시적 설정 오류로 처리한다.
+
+### KNOWN_ISSUES 기획 회신
+
+| ID | S01 확정 | 반영 위치 | 결정 이유 |
+|---|---|---|---|
+| KI-01 | `crater_depth_px = 60px`, S01에서는 월드 공통값 | `data/world.json` | 현재 스프린트는 볼케이노 1종만 동작하므로 유닛별 필드 추가보다 기존 잠정값을 고정한다. 후속 유닛 확장 때 유닛별 깊이가 필요하면 별도 스펙으로 분리한다. |
+| KI-02 | `bases.hp = 1000` | `data/world.json` → `bases.hp` | 기존 정본 로스터의 기반 HP와 일치하며, 유닛 전멸 승리 조건과 함께 1:1 3분 범위의 기준점으로 사용한다. |
+| KI-03 | `step=8px`, `width=1280px`, `height=720px`, `gen_start=430px`, `gen_delta=22px`, `gen_top=250px`, `gen_bottom=560px`, `smooth_passes=3`, `base_floor=620px`, `min_h=120px` | `data/world.json` → `terrain` | 현재 잠정 생성값을 S01 기준맵으로 확정한다. 최고/최저 범위가 고정되어 탄도 골든벡터와 지형 해시를 재현할 수 있다. |
+| KI-04 | 용암 반경 `176px = 110px × 1.6`; 피해 스플래시는 별도로 `90px` | `core/sim/ballistics.gd` → `CRATER_VOLCANO_MUL_FX` 및 `lava_zone.radius` | 로스터와 기존 테스트 T3.03이 볼케이노 크레이터 배율을 1.6으로 정의한다. 용암은 지형 파괴를 따라가는 영역 효과이고, 유닛 피해 스플래시 반경과 동일하지 않다. |
+
+| KI-05 | **180초 = 턴 수 × 15초**로 1:1 완주 시간을 판정한다. | `docs/progress/STATUS.md` · S01 인수 조건 | PM 승인값; 실기기 체감시간이 아니라 턴 제한의 합산 기준 |
+
+KI-01~KI-05는 기획 확정값이다. KI-01~KI-04의 실제 JSON 값 변경과 `_issues` 삭제, KI-05의 S01/진행표 반영은 구현/PM의 데이터·진행표 동기화 단계에서 수행한다.
 
 ## 2. 높이맵 파괴
 
