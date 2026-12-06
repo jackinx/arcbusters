@@ -17,7 +17,7 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 
 | 항목 | 결과 |
 |---|---|
-| 테스트 | **65 passed / 0 failed** (S01 시작 시 9) |
+| 테스트 | **68 passed / 0 failed** (S01 시작 시 9) |
 | core 순수성 lint | OK (금지 토큰 0건) |
 | 함수 커버리지 | core 100%, core/sim 100%, core/match 100% |
 | 에셋 예산 | OK (SVG 84, 오디오 0) |
@@ -58,12 +58,12 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 3. **T1.01 허용 오차: 카탈로그 ±1 Fx → 상대 1.5% & 절대 4px.** 8ms 오일러 + 1px 세분화의 이산화
    오차가 26px(잘못된 부호 가정 시)~1px 수준으로 나타난다. 해석적분 없이 ±1 Fx(0.001px)는 불가능.
    현재 실측 오차는 해석해 대비 1px 미만이다 — 테스트는 1.5%/4px 로 잡아 물리 회귀는 잡고 노이즈는 통과시킨다.
-4. **`crater_depth` 는 `data/units.json` 에 없다.** 스펙 §1 이 "새 수치를 창작하지 않는다" 고 했으므로
-   **값을 확정하지 않았다.** 지금 빌드가 돌아가도록 `data/world.json` 에 60px 를 두되 `_status: PROVISIONAL`
-   과 `_issues: KI-01` 로 잠정 표기했고, 질문은 `docs/KNOWN_ISSUES.md` → 릴리스 노트에 실린다.
-   회신 전에는 이 값을 밸런스 근거로 쓰지 않고, **G2 태그(서명)도 올리지 않는다.**
-5. **용암 반경 = 크레이터 반경(볼케이노 176px).** 스펙 §5 "착탄 중심과 동일한 영향 영역" 이 모호해
-   크레이터로 해석했다. 확정값이 아니므로 **KI-04** 로 질문 등록 (스플래시 90px 이면 한 줄 수정).
+4. **`crater_depth` 는 `data/units.json` 에 없다** → 기획 회신(KI-01)으로 `data/world.json` 의
+   60px **월드 공통값 확정**. 유닛별 필드는 후속 유닛 확장 스펙으로 분리. 회신값이 현재 값과 같아
+   데이터 변경은 없고 `_status` 를 PROVISIONAL → CONFIRMED 로 바꿨다.
+5. **용암 반경 = 크레이터 ×1.6 = 176px, 피해 스플래시는 별도 90px** — KI-04 회신대로 확정.
+   코드에 `Ballistics.lava_radius_fx()` 를 명시 함수로 두고, 효과 딕셔너리 키를 `r_fx` → `radius_fx`
+   로 바꿔 "용암 반경" 과 "피해 스플래시" 가 이름에서 갈리게 했다. T3.03 이 둘을 함께 고정한다.
 6. **파기 멱등성은 (cx, r, depth) 재적용 skip 으로 구현.** 프로파일이 가산식이라 그냥 두면 두 번
    파인다. T2.02 요구("같은 크레이터 2회 → 최종 상태 동일")를 지키려면 필요했다. 해시 대상 아님.
 
@@ -79,32 +79,30 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 
 ## 다음 한 수 (제안)
 
-1. Jack: 실기기 모델·Android 버전 알려주면 `git tag v0.1.0` → CI → APK 설치까지 내가 따라간다.
+1. Jack: **KI 전건 확정으로 G2 태그 조건이 풀렸다.** 실기기 모델·Android 버전을 주면
+   `git tag v0.1.0` → CI → APK 설치·1판 플레이까지 내가 따라간다 (태그는 공개 Release 를 만든다).
 2. PM: G1 ✅ / G2 🟡 로 STATUS 갱신, S01 잔여(6일) 목표를 "APK 실기기 완주 + QA 반박 반영"으로.
-3. spec: `docs/KNOWN_ISSUES.md` KI-01~KI-04 회신 — 회신 오면 값 교체 + 상태 `resolved` + `_issues` 해제.
+3. PM: `docs/progress/STATUS.md` 에 G1 ✅ / G2 🟡 와 KI-05 판정 기준(180초 = 턴수×15초) 기록.
 
-## 기획·PM 확인 대기 (값은 창작하지 않는다)
+## 기획·PM 회신 반영 (2026-12-06)
 
-값이 비면 구현이 임의로 정하지 않고 **질문으로 올린다.** 정본은 `docs/KNOWN_ISSUES.md` 이고,
-그 표의 `open` 행이 **릴리스 노트 본문에 그대로 실린다**(`tools/release_note.py`, CI release job 이 생성).
-`data/world.json` 은 `_status: PROVISIONAL` + `_issues` 매핑으로 "이 값은 잠정" 을 스스로 밝힌다.
+`docs/chatgpt/out/spec_terrain_v1.md` 에 기획 회신이, `docs/KNOWN_ISSUES.md` 에 PM 회신이 들어왔다.
+**KI-01~KI-05 전부 확정** — 확인 대기 항목 없음.
 
-| ID | 항목 | 정할 사람 |
+| ID | 확정값 | 내 반영 |
 |---|---|---|
-| KI-01 | 크레이터 파기 깊이 (지금 60px) | spec |
-| KI-02 | 기반 HP (지금 1000) | spec |
-| KI-03 | 지형 생성 파라미터 (시작/진폭/상하한) | spec |
-| KI-04 | 용암 반경 (크레이터 176px vs 스플래시 90px) | spec |
-| KI-05 | "3분 완주" 판정 기준 (턴×15초 환산 승인) | pm |
+| KI-01 | `crater_depth_px = 60px` (S01 은 월드 공통값) | 값 동일 → 잠정 라벨만 해제 |
+| KI-02 | `bases.hp = 1000` | 값 동일 → 변경 없음 |
+| KI-03 | `step 8 · 1280×720 · gen_start 430 · gen_delta 22 · gen_top 250 · gen_bottom 560 · smooth 3 · base_floor 620 · min_h 120` | 회신값과 **전 항목 일치** → 변경 없음 (이제 골든벡터 재현 기준으로 고정) |
+| KI-04 | 용암 176px = 110×1.6, 스플래시 90px 별도 | `lava_radius_fx()` 명시 함수 + 효과 키 `radius_fx` + **T3.03 신규 테스트** |
+| KI-05 | 180초 = 턴 수 × 15초 | G2.01 테스트가 이미 이 기준으로 검증 (변경 없음) |
 
-잠정값이 조용히 굳지 않게 하는 장치 4개:
+가드 장치는 그대로 살아 있다: `_issues` 가 비면 `_status` 는 `CONFIRMED` + `_confirmed` 근거 필수,
+다시 잠정값이 생기면 `PROVISIONAL` + KNOWN_ISSUES open 등록을 gate 가 강제한다.
+릴리스 노트는 확인 대기 0건일 때 "### 기획 확인 대기 — 없음" 을 출력한다 (조용히 사라지지 않게).
 
-1. `data/world.json` 의 `_status` / `_issues` — 값마다 담당 KI 번호.
-2. `tests/unit/test_data_provisional.gd` — `_issues` 의 KI 가 `KNOWN_ISSUES.md` 에 **open** 으로 없으면 gate 실패.
-3. `tools/release_note.py` — 태그 릴리스 본문에 open 행을 자동 삽입, 없으면 CI 가 실패.
-4. `tools/gate.sh` 의 `--check` 단계 — 표의 담당·질문·반영 위치가 비면 커밋 차단.
-
-**G2 서명(태그 v0.1.0)은 KI-01~KI-04 회신 후.** 그 전까지 이 빌드는 "잠정 수치로 도는 내부 빌드" 다.
+**남은 것: `docs/progress/STATUS.md` 갱신은 PM 소유** — G1 ✅ / G2 🟡, KI-05 판정 기준 기록 부탁드립니다.
+(G1/G2 사실 근거는 이 문서와 gate 출력.)
 
 ## 재현 명령
 

@@ -62,7 +62,7 @@ static func encode_world(w: Dictionary) -> PackedByteArray:
 		_put(buf, int(e["kind"]))
 		_put(buf, int(e["x_fx"]))
 		_put(buf, int(e["y_fx"]))
-		_put(buf, int(e["r_fx"]))
+		_put(buf, int(e["radius_fx"]))
 		_put(buf, int(e["ttl_turns"]))
 		_put(buf, int(e["owner_team"]))
 	return buf
@@ -151,7 +151,7 @@ static func decode_world(bytes: PackedByteArray) -> Dictionary:
 	var effects: Array = []
 	for k in effect_count:
 		var e := {}
-		for field in ["kind", "x_fx", "y_fx", "r_fx", "ttl_turns", "owner_team"]:
+		for field in ["kind", "x_fx", "y_fx", "radius_fx", "ttl_turns", "owner_team"]:
 			r = _read_varint(bytes, i)
 			e[field] = r[0]
 			i = r[1]

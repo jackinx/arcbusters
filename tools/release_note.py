@@ -27,30 +27,51 @@ VALID_STATUS = {"open", "resolved"}
 
 
 def parse_rows() -> tuple[list[dict[str, str]], list[str]]:
-    """마크다운 표에서 KI- 행만 뽑는다. 반환: (행들, 형식 오류들)."""
+    """KI 표를 절 단위로 읽는다.
+
+    - `## 확인 대기` 절: 8열 (질문 표) — 상태는 open
+    - `## 해결됨`   절: 6열 (확정 기록) — 상태는 resolved 로 채운다
+    반환: (행들, 형식 오류들)
+    """
     if not ISSUES.exists():
         return [], [f"{ISSUES.relative_to(ROOT)} 없음"]
     rows: list[dict[str, str]] = []
     errors: list[str] = []
+    section = ""
     for line in ISSUES.read_text(encoding="utf-8").splitlines():
         s = line.strip()
+        if s.startswith("## "):
+            section = s[3:].strip()
+            continue
         if not s.startswith("| KI-"):
             continue
         cells = [c.strip() for c in s.strip("|").split("|")]
-        if len(cells) != len(COLUMNS):
-            errors.append(f"열 개수 {len(cells)} != {len(COLUMNS)}: {s[:60]}")
+        if section.startswith("해결됨"):
+            if len(cells) != 6:
+                errors.append(f"해결됨 표 열 개수 {len(cells)} != 6: {s[:60]}")
+                continue
+            row = dict(zip(["ID", "항목", "확정값", "정한 날", "근거", "반영 커밋"], cells))
+            row["상태"] = "resolved"
+            if not row["확정값"] or row["확정값"] in {"—", "-"}:
+                errors.append(f"{row['ID']}: 확정값이 비었다")
+        elif section.startswith("확인 대기"):
+            if len(cells) != len(COLUMNS):
+                errors.append(f"확인 대기 표 열 개수 {len(cells)} != {len(COLUMNS)}: {s[:60]}")
+                continue
+            row = dict(zip(COLUMNS, cells))
+            if row["상태"] != "open":
+                errors.append(f"{row['ID']}: 확인 대기 절의 상태는 open 이어야 함 ('{row['상태']}')")
+            for required in ("항목", "질문", "정할 사람", "반영 위치"):
+                if not row[required] or row[required] in {"—", "-"}:
+                    errors.append(f"{row['ID']}: '{required}' 가 비었다")
+        else:
+            errors.append(f"{s[:40]}… — 확인 대기/해결됨 절 밖의 KI 행")
             continue
-        row = dict(zip(COLUMNS, cells))
         if not ID_RE.match(row["ID"]):
             errors.append(f"ID 형식 오류: {row['ID']}")
-        if row["상태"] not in VALID_STATUS:
-            errors.append(f"{row['ID']}: 상태 '{row['상태']}' 는 open/resolved 만 허용")
-        for required in ("항목", "질문", "정할 사람", "반영 위치"):
-            if not row[required] or row[required] in {"—", "-"}:
-                errors.append(f"{row['ID']}: '{required}' 가 비었다")
         rows.append(row)
     if not rows:
-        errors.append("KI- 행이 하나도 없다 — 질문이 없으면 이 파일 자체가 필요 없다")
+        errors.append("KI 행이 하나도 없다 — 질문이 없으면 이 파일 자체가 필요 없다")
     return rows, errors
 
 
@@ -79,6 +100,12 @@ def build_body(tag: str, apk: Path | None) -> str:
     lines.append("2. \"출처를 알 수 없는 앱\" 허용 (1회)")
     lines.append("3. 설치 → 실행 → 각도/파워 버튼으로 조준 → 발사")
     lines.append("")
+    if not open_rows:
+        lines.append("### 기획 확인 대기 — 없음")
+        lines.append("")
+        lines.append("KI-01~KI-05 모두 확정되었습니다 (`docs/KNOWN_ISSUES.md` 해결됨 표 참조). "
+                     "이 빌드의 수치는 기획 확정값입니다.")
+        lines.append("")
     if open_rows:
         lines.append("### ⚠ 기획 확인 대기 — 이 빌드는 잠정 수치로 동작한다")
         lines.append("")

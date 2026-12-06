@@ -207,7 +207,7 @@ func _apply_lava() -> void:
 			if int(u["hp"]) <= 0 or hit_units.has(int(u["id"])):
 				continue
 			var d := Ballistics.distance_fx(int(u["x_fx"]), int(u["y_fx"]), int(e["x_fx"]), int(e["y_fx"]))
-			if d >= int(e["r_fx"]):
+			if d >= int(e["radius_fx"]):
 				continue
 			hit_units[int(u["id"])] = true
 			u["hp"] = maxi(0, int(u["hp"]) - Ballistics.LAVA_DPS)

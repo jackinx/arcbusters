@@ -21,6 +21,11 @@ const LAVA_DPS := 25
 const KIND_LAVA := 1
 
 
+## 용암 영역 반경 = 크레이터 반경 x1.6 (KI-04 확정: 스플래시 90px 와 별개).
+static func lava_radius_fx(crater_r_fx: int) -> int:
+	return Fx.mul(crater_r_fx, CRATER_VOLCANO_MUL_FX)
+
+
 ## 바람 가속 (수평 성분만). T1.11: k*wind 비례.
 static func wind_accel(wind_fx: int, coeff_fx: int) -> int:
 	return Fx.mul(Fx.mul(wind_fx, WIND_K), coeff_fx)
@@ -97,7 +102,7 @@ static func simulate(shot: Dictionary, world: Dictionary, units_cfg: Array) -> D
 	var carved := 0
 	if crater_r > 0:
 		if str(ud.get("ability_key", "")) == "lava_zone":
-			crater_r = Fx.mul(crater_r, CRATER_VOLCANO_MUL_FX)
+			crater_r = lava_radius_fx(crater_r)
 		carved = terrain.carve(pos_x, crater_r, depth)
 
 	var splash_r := Fx.of(ud["splash_r"])
@@ -142,7 +147,7 @@ static func simulate(shot: Dictionary, world: Dictionary, units_cfg: Array) -> D
 			"kind": KIND_LAVA,
 			"x_fx": pos_x,
 			"y_fx": terrain.height_at(pos_x),
-			"r_fx": crater_r,
+			"radius_fx": crater_r,
 			"ttl_turns": LAVA_TTL_TURNS,
 			"owner_team": shooter_team,
 			"payload": {"dps": LAVA_DPS},

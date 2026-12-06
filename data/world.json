@@ -1,10 +1,7 @@
 {
-  "_status": "PROVISIONAL — 아래 _issues 값은 기획 확정 전 잠정값이다. docs/KNOWN_ISSUES.md 를 보라. 확정 전에는 G2 서명(태그) 금지.",
-  "_issues": {
-    "crater_depth_px": "KI-01",
-    "bases.hp": "KI-02",
-    "terrain": "KI-03"
-  },
+  "_status": "CONFIRMED — 기획 확정 (docs/chatgpt/out/spec_terrain_v1.md KI-01~KI-03, 2026-12-06). 값 변경 없이 잠정 라벨만 해제.",
+  "_issues": {},
+  "_confirmed": "docs/chatgpt/out/spec_terrain_v1.md KI-01~KI-03 (2026-12-06) — 회신값과 현재 값 동일, 변경 없음",
   "mode": 0,
   "terrain": {
     "step_px": 8,

@@ -112,7 +112,7 @@ func test_T1_21_overlapping_lava_does_not_stack() -> void:
 		m.world["effects"].append({
 			"kind": Ballistics.KIND_LAVA,
 			"x_fx": int(u["x_fx"]), "y_fx": int(u["y_fx"]),
-			"r_fx": 176_000, "ttl_turns": 2, "owner_team": 0,
+			"radius_fx": 176_000, "ttl_turns": 2, "owner_team": 0,
 			"payload": {"dps": 25}, "movement_blocked": true, "burrow_blocked": true,
 		})
 	m.begin_turn(1, 0)

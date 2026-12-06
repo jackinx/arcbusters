@@ -214,6 +214,30 @@ func test_T1_23_unit_inside_carved_terrain_is_not_teleported() -> void:
 	assert_that(int(m.world["units"][0]["x_fx"])).is_equal(x_before)
 
 
+func test_T3_03_volcano_lava_radius_is_1_6x_crater_and_splash_stays_90() -> void:
+	# KI-04 확정: 용암 반경 = 크레이터 x1.6 (176px), 피해 스플래시는 별도 90px.
+	assert_that(Ballistics.lava_radius_fx(110_000)).is_equal(176_000)
+	assert_that(Ballistics.damage_at(100_000, 90_000, 120)).override_failure_message(
+		"스플래시 90px 밖은 피해 0"
+	).is_equal(0)
+
+	var w := Fixtures.flat_world(0)
+	var r := _sim(w, _shot(0, 45_000, 70_000))
+	var effects: Array = r["effects_added"]
+	assert_that(effects.size()).override_failure_message("볼케이노 착탄에 용암 효과가 없다").is_equal(1)
+	assert_that(int(effects[0]["kind"])).is_equal(Ballistics.KIND_LAVA)
+	assert_that(int(effects[0]["radius_fx"])).override_failure_message(
+		"용암 반경은 크레이터(110px) x1.6 = 176px"
+	).is_equal(176_000)
+	assert_that(int(effects[0]["ttl_turns"])).is_equal(Ballistics.LAVA_TTL_TURNS)
+	# 매치 경로에서도 같은 효과가 붙는다 (턴 시작에 1회 소모되어 ttl 은 하나 줄어든다)
+	var m := Fixtures.match_flat(2)
+	var res := Fixtures.fire_at(m, int(m.world["units"][1]["x_fx"]), 0)
+	var applied: Array = res["result"]["effects_added"]
+	assert_that(applied.size()).is_equal(1)
+	assert_that(int(applied[0]["radius_fx"])).is_equal(176_000)
+
+
 func _shot(actor: int, angle_fx: int, power_fx: int, turn: int = 0) -> Dictionary:
 	return {"actor": actor, "angle_fx": angle_fx, "power_fx": power_fx, "item": -1, "client_turn": turn}
 

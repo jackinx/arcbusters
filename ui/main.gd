@@ -119,7 +119,7 @@ func _draw() -> void:
 		if int(e["kind"]) != Ballistics.KIND_LAVA:
 			continue
 		var cx := int(e["x_fx"])
-		var r := int(e["r_fx"])
+		var r := int(e["radius_fx"])
 		var idx: Array[int] = []
 		for i in terrain.size():
 			if absi(i * terrain.step_fx - cx) <= r:
