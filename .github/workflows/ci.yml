@@ -68,7 +68,7 @@ jobs:
 
   export-apk:
     name: export debug APK
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -134,6 +134,7 @@ jobs:
           if-no-files-found: error
 
       - name: Build release body (기획 확인 대기 포함)
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           python3 tools/release_note.py --out build/release_body.md --tag "${{ github.ref_name }}" --apk build/arcbusters.apk
           echo "--- release body ---"
@@ -144,6 +145,7 @@ jobs:
           fi
 
       - name: Create release with APK
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: build/arcbusters.apk
