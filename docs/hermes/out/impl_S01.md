@@ -10,14 +10,14 @@ inputs: [docs/instinct/out/S01.md, docs/chatgpt/out/spec_terrain_v1.md, docs/03a
 ## 한 줄
 
 **G1(결정성) 통과.** 코어 시뮬레이션 전부(탄도·지형·피해·용암·매치 상태)를 테스트와 함께 넣었고
-`bash tools/gate.sh` 가 **65 테스트 / 0 실패 / PASS**, 코어 함수 커버리지 100%.
+`bash tools/gate.sh` 가 **72 테스트 / 0 실패 / PASS**, 코어 함수 커버리지 100%.
 G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플레이는 Jack 확인 대기다.
 
 ## 게이트 (이번 커밋 기준)
 
 | 항목 | 결과 |
 |---|---|
-| 테스트 | **68 passed / 0 failed** (S01 시작 시 9) |
+| 테스트 | **72 passed / 0 failed** (S01 시작 시 9) |
 | core 순수성 lint | OK (금지 토큰 0건) |
 | 함수 커버리지 | core 100%, core/sim 100%, core/match 100% |
 | 에셋 예산 | OK (SVG 84, 오디오 0) |
@@ -30,8 +30,8 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 | `core/rng.gd` | 결정적 난수 (32bit xorshift32, 8회 워밍업) | T0.03/T0.04 |
 | `core/trig.gd` + `core/trig_lut.gd` | 0.5도 sin/cos LUT + Fx 선형보간 (`tools/gen_trig.py` 생성) | T0.05a~d |
 | `core/codec.gd` | 정규 직렬화(고정 필드순서 zigzag varint) + FNV-1a 32 해시 | T0.05/T0.06 |
-| `core/terrain.gd` | 원형 파기·기반부 하한·멱등·순서 무관·벽 TTL·해시 | T2.01~T2.13 |
-| `core/sim/ballistics.gd` | 중력+바람 적분, 1px 세분화, 파기, 선형 스플래시, 아군 50%, 180 상한, 볼케이노(크레이터 ×1.6 + 용암 2턴) | T1.01~T1.23 |
+| `core/terrain.gd` | 원형 파기·기반부 하한·멱등·순서 무관·벽 TTL·해시 | T2.01~T2.13 (13/13) |
+| `core/sim/ballistics.gd` | 중력+바람 적분, 1px 세분화, 파기, 선형 스플래시, 아군 50%, 180 상한, 볼케이노(크레이터 ×1.6 + 용암 2턴) | T1.01~T1.23 (23/23) |
 | `core/match/match_state.gd` | 검증→복사본 시뮬→apply 1곳→턴 이관, D3 종료 순서, 15초 턴+3초 유예 1회 | T1.09/10/14/20~22, T4.01/03/04 |
 | `ui/main.gd` + `scenes/main.tscn` | 1:1 핫시트 화면: 지형 파괴 렌더, 용암 웅덩이, 유닛/기반 HP, 각도·파워 버튼(1도/5도), 발사, 새 판, 턴·바람·남은 시간 HUD | G2.01~03, 장면 스모크 |
 | `data/world.json` | 지형·기반·유닛 배치 파라미터 (코드에 마법상수 금지 준수) | — |
@@ -41,7 +41,7 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 
 ## G1 증거 (S01 인수 조건 대응)
 
-- [x] `gate.sh` green, 기존 8개 + 신규 57개
+- [x] `gate.sh` green — 총 **72개** (S01 시작 9개 + 신규 63개)
 - [x] 같은 입력 2회 → 같은 `trajectory_hash` (T1.02) — 매치 수준 반복도 동일 (G2.03)
 - [x] 지형 파기가 기반부를 뚫지 않음 (T2.03/T2.09: 무작위 파기 200~500회 후에도 `h ≤ BASE_FLOOR`)
 - [x] 코어 순수성 lint 유지 (신규 코어 5파일, 위반 0)
@@ -67,12 +67,46 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 6. **파기 멱등성은 (cx, r, depth) 재적용 skip 으로 구현.** 프로파일이 가산식이라 그냥 두면 두 번
    파인다. T2.02 요구("같은 크레이터 2회 → 최종 상태 동일")를 지키려면 필요했다. 해시 대상 아님.
 
+## 스펙 신규 테스트 대응표 (T1.15~T1.23, T2.08~T2.13)
+
+기획 스펙(`spec_terrain_v1`)이 새로 정의한 14개를 **ID 단위로** 대조했다.
+**10개는 이미 있었고, 3개는 아예 없었으며, 1개는 우리가 같은 번호를 다른 의미로 쓰고 있었다.**
+
+| 스펙 ID | 요구 | 테스트 | 상태 |
+|---|---|---|---|
+| T1.15 | 볼케이노 폭심 피해, 합계 ≤180 | `test_T1_15_volcano_direct_hit_caps_at_180` | 기존 |
+| T1.16 | 스플래시 경계(d≥splash_r → 0) | `test_T1_16_splash_boundary_is_exclusive_and_monotonic` | 기존 |
+| **T1.17** | 기반 피격: 기반 HP만 감소, **높이맵 해시 불변** | `test_T1_17_base_hit_leaves_terrain_hash_unchanged` | **신규** |
+| **T1.18** | 아군/자기 피해 1/2 **내림** | `test_T1_18_friendly_damage_is_floored_half_of_odd_damage` | **신규** |
+| T1.19 | 맵 밖 발사체 → miss·피해 0·해시 불변 | `test_T1_19_miss_keeps_terrain_and_hp_untouched` | 기존 |
+| T1.20 | 용암 2턴 × 25 피해 | `test_T1_20_lava_deals_25_per_turn_start_for_two_turns` | 기존 |
+| T1.21 | 용암 중첩해도 턴당 1회 | `test_T1_21_overlapping_lava_does_not_stack` | 기존 |
+| T1.22 | 동시 사망 → draw | `test_T1_22_draw_is_recorded_in_replay` | 기존 |
+| T1.23 | 파인 지형 위 유닛 이동·사망 없음 | `test_T1_23_unit_inside_carved_terrain_is_not_teleported` | 기존 |
+| T2.08 | 원형 프로파일, Fx 재현 | `test_T2_08_crater_profile_is_circular_and_fx_reproducible` | 기존 |
+| T2.09 | 무작위 파기 후 h ≤ BASE_FLOOR | `test_T2_09_random_carving_never_passes_base_floor` | 기존 |
+| T2.10 | 맵 경계 파기 | `test_T2_10_carving_at_map_edge_only_touches_valid_samples` | 기존 |
+| **T2.11** | 터널링 방지(1px 세분화) | `test_T2_11_narrow_wall_is_not_tunneled_at_high_speed` | **신규 (ID 충돌 정정)** |
+| **T2.12** | 동일 크레이터 반복 → 해시 동일 | `test_T2_12_repeated_identical_carves_keep_hash_stable` | **신규** |
+
+**ID 충돌 정정:** 우리 `test_T2_11_invalid_depth_is_rejected_explicitly` 는 스펙 T2.11(터널링)과 다른 내용이라
+`test_T2_11b_...` 로 번호를 옮기고, 스펙 의미의 T2.11 을 새로 썼다. (테스트를 지우지 않고 이름만 정정)
+7. **기반 피격은 지형을 파지 않는다 (T1.17 구현).** 스펙이 "기반 HP만 감소, 높이맵 해시 불변"을 요구하는데
+   기존 코드는 착탄점에서 무조건 파기했다. `world["bases"]` 에 `r_fx`(40px)를 넣고, 착탄 x 가 기반 반경 안이면
+   `carve` 를 건너뛰게 했다. 용암 반경 계산은 파기 여부와 분리해 효과는 그대로 남는다(176px).
+
+
+**중복이지만 명시한 이유:** T1.18 은 T1.06/T1.07 과, T2.12 는 T2.02 와 같은 규칙을 본다.
+QA 가 **ID 로 감사**하기 때문에, 스펙 ID 가 테스트 이름에 없으면 "테스트 없음"으로 판정된다.
+그래서 규칙을 약화시키지 않고(ID 유지) 경계 조건을 더 강하게 잡았다 — T1.18 은 짝수 피해에서 내림/반올림이
+구분되지 않는 문제를 피하려고 `base_damage` 를 스캔해 **홀수 피해 케이스를 고정**한다.
+
 ## 미완 / 남은 것
 
 | 항목 | 상태 | 이유 |
 |---|---|---|
 | T1.13 200케이스 골든벡터 | ⛔ 미착수 | 파이썬에 시뮬레이터를 독립 재구현해야 한다(골든을 GDScript 로 자기복제하면 회귀잠금일 뿐). 다음 스프린트 후보. |
-| T2.11 터널링 전용 테스트 | 🟡 부분 | 1px 세분화는 구현·T1.04 로 간접 검증. 초고속/얇은 벽 전용 케이스는 벽 능력(바스티온)과 함께. |
+| ~~T2.11 터널링 전용 테스트~~ | ✅ 완료 | 1px 벽 + 고속탄 테스트로 전환 (스펙 ID 정정) |
 | T2.06 몰디 관통 | ⛔ S01 범위 밖 | 유닛 1종(볼케이노)만 이번 스프린트 |
 | G2 실기기 플레이 | 🟡 Jack 대기 | APK 필요 — 아래 Goal 3 |
 | APK v0.1.0 (Goal 3) | ⛔ 미착수 | 태그 푸시 → CI. Jack 승인 후 진행 |
@@ -116,13 +150,15 @@ G2(핫시트)는 **엔진 로직 완주까지** 되었고, 실기기 설치·플
 
 공개 전 점검: 시크릿 0건(전 22커밋 스캔) · 개인 신상 1건 삭제 · 로컬 경로 하드코딩 2건 환경변수화.
 
-**PR #1 은 main 으로 머지됐다 (`4a5b927`, 2026-12-06).** 머지 후 main 에서 gate 재실행 → 68 green, CI success.
+**PR #1 은 main 으로 머지됐다 (`4a5b927`, 2026-12-06).** 머지 후 main 에서 gate 재실행 → green, CI success.
 이제 `main` URL 하나로 최신을 읽는다.
+
+**공개 상태 유지 확정** (Jack, 2026-12-06) — 비공개로 되돌리지 않는다. QA R001 의 blocker(`GitHub 404`)는 이 전환으로 해소되어, Muse 가 같은 기준으로 재검증할 수 있다.
 
 ## 재현 명령
 
 ```bash
-bash tools/gate.sh                      # 65 테스트 + lint + 커버리지 + 에셋
+bash tools/gate.sh                      # 72 테스트 + lint + 커버리지 + 릴리스 노트 + 에셋
 /c/Programs/godot/godot.exe --path .    # 핫시트 실행 (데스크톱)
 timeout 120 /c/Programs/godot/godot_console.exe --path . --resolution 1280x720 \
   -s tools/shot.gd -- out.png 1         # 스크린샷 (1발 쏜 뒤)
