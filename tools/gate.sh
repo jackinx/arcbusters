@@ -32,6 +32,9 @@ fi
 echo "== gate: coverage =="
 python3 tools/check_coverage.py || exit 1
 
+echo "== gate: release note =="
+python3 tools/release_note.py --check || exit 1
+
 echo "== gate: assets =="
 if [ -f tools/check_assets.py ]; then python3 tools/check_assets.py || exit 1; fi
 

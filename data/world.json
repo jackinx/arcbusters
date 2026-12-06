@@ -1,0 +1,22 @@
+{
+  "_status": "CONFIRMED — 기획 확정 (docs/chatgpt/out/spec_terrain_v1.md KI-01~KI-03, 2026-12-06). 값 변경 없이 잠정 라벨만 해제.",
+  "_issues": {},
+  "_confirmed": "docs/chatgpt/out/spec_terrain_v1.md KI-01~KI-03 (2026-12-06) — 회신값과 현재 값 동일, 변경 없음",
+  "mode": 0,
+  "terrain": {
+    "step_px": 8,
+    "width_px": 1280,
+    "height_px": 720,
+    "base_floor_px": 620,
+    "min_h_px": 120,
+    "gen_start_px": 430,
+    "gen_delta_px": 22,
+    "gen_top_px": 250,
+    "gen_bottom_px": 560,
+    "smooth_passes": 3
+  },
+  "bases": { "x_px": [80, 1200], "hp": 1000, "r_px": 40 },
+  "units": { "x_px": [120, 1160], "muzzle_px": 20, "unit_def": 0 },
+  "crater_depth_px": 60,
+  "wind_default": 0
+}
