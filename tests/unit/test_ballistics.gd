@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 ## 모든 판정은 Fx 정수. 테스트만 float 을 써서 해석해와 비교한다.
 
 const POWER := 60_000
+const GOLDEN_BALLISTICS := "res://tests/golden/ballistics_200.json"
 
 
 func test_T1_01_range_matches_analytic_solution_in_no_wind() -> void:
@@ -312,3 +313,108 @@ func test_T2_11_narrow_wall_is_not_tunneled_at_high_speed() -> void:
 	assert_that(bool(r["hit"])).is_true()
 	var ix := int(r["impact"]["x_fx"])
 	assert_that(ix).override_failure_message("1px 벽을 통과했다 (터널링): impact x=%d" % ix).is_between(640_000, 642_000)
+
+
+func test_T1_13_ballistics_200_golden_vectors() -> void:
+	# 회귀 골든 200케이스 대조 + 동일 입력 2회 실행 결정성 검증.
+	var cases := _ballistics_golden_cases()
+	assert_that(cases.size()).override_failure_message(
+		"ballistics_200 골든 파일이 없거나 개수가 200이 아님 (size=%d)" % cases.size()
+	).is_equal(200)
+
+	var units_cfg := Fixtures.units()
+	var angles := {}
+	var powers := {}
+	var winds := {}
+	var unit_defs := {}
+	var unit_xs := {}
+
+	for i in 200:
+		var c: Dictionary = cases[i]
+		assert_that(int(c["id"])).is_equal(i)
+		angles[int(c["angle_fx"])] = true
+		powers[int(c["power_fx"])] = true
+		winds[int(c["wind_fx"])] = true
+		unit_defs[int(c["u0_def"])] = true
+		unit_defs[int(c["u1_def"])] = true
+		unit_xs[int(c["u0_x_fx"])] = true
+		unit_xs[int(c["u1_x_fx"])] = true
+
+		var shot := _shot(int(c["actor"]), int(c["angle_fx"]), int(c["power_fx"]), 0)
+		var w1 := _t1_13_world(c, units_cfg)
+		var w2 := _t1_13_world(c, units_cfg)
+		var r1 := Ballistics.simulate(shot, w1, units_cfg)
+		var r2 := Ballistics.simulate(shot, w2, units_cfg)
+		var h1 := _t1_13_hash_result(r1)
+		var h2 := _t1_13_hash_result(r2)
+		assert_that(h2).override_failure_message(
+			"T1.13[%d]: 동일 입력 재실행 해시 불일치 (%d != %d)" % [i, h2, h1]
+		).is_equal(h1)
+
+		var want := int(c["result_hash"])
+		if h1 != want:
+			assert_that(h1).override_failure_message(
+				"T1.13[%d]: 골든 해시 불일치 (got %d, want %d)" % [i, h1, want]
+			).is_equal(want)
+
+	assert_that(unit_defs.size()).override_failure_message("12종 유닛이 고르게 섞여야 함").is_equal(units_cfg.size())
+	assert_that(angles.size()).is_greater_equal(20)
+	assert_that(powers.size()).is_greater_equal(20)
+	assert_that(winds.size()).is_greater_equal(20)
+	assert_that(unit_xs.size()).is_greater_equal(20)
+
+
+func _ballistics_golden_cases() -> Array:
+	var f := FileAccess.open(GOLDEN_BALLISTICS, FileAccess.READ)
+	assert_that(f).override_failure_message("%s 없음" % GOLDEN_BALLISTICS).is_not_null()
+	if f == null:
+		return []
+	var parsed = JSON.parse_string(f.get_as_text())
+	if not (parsed is Dictionary) or not parsed.has("cases"):
+		return []
+	var cases = parsed["cases"]
+	return cases if cases is Array else []
+
+
+func _t1_13_world(c: Dictionary, units_cfg: Array) -> Dictionary:
+	var tseed := int(c["terrain_seed"])
+	var w: Dictionary = Fixtures.flat_world(int(c["wind_fx"])) if tseed == 0 else Fixtures.seeded_world(tseed)
+	w["wind_fx"] = int(c["wind_fx"])
+	var map: HeightMap = w["terrain"]
+	var defs := [int(c["u0_def"]), int(c["u1_def"])]
+	var xs := [int(c["u0_x_fx"]), int(c["u1_x_fx"])]
+	for i in 2:
+		var u: Dictionary = w["units"][i]
+		var ud: Dictionary = units_cfg[defs[i]]
+		u["unit_def"] = defs[i]
+		u["x_fx"] = xs[i]
+		u["y_fx"] = map.height_at(xs[i])
+		u["hp"] = int(ud["hp"])
+		u["max_hp"] = int(ud["hp"])
+	return w
+
+
+func _t1_13_canonical_result(r: Dictionary) -> String:
+	var hit_flag := 1 if bool(r["hit"]) else 0
+	var imp: Dictionary = r["impact"]
+	var ix := int(imp["x_fx"]) if hit_flag == 1 else -1
+	var iy := int(imp["y_fx"]) if hit_flag == 1 else -1
+	var dmg_parts := PackedStringArray()
+	for d in r["damage"] as Array:
+		dmg_parts.append("%d:%d:%d:%d:%d" % [
+			int(d["target_kind"]),
+			int(d["target_id"]),
+			int(d["amount"]),
+			int(d["source_team"]),
+			1 if bool(d["friendly"]) else 0,
+		])
+	return "traj=%d|hit=%d,%d,%d|dmg=%d[%s]|terr=%d" % [
+		int(r["trajectory_hash"]),
+		hit_flag, ix, iy,
+		dmg_parts.size(), ",".join(dmg_parts),
+		int(r["terrain_hash"]),
+	]
+
+
+func _t1_13_hash_result(r: Dictionary) -> int:
+	return Codec.fnv1a32(_t1_13_canonical_result(r).to_utf8_buffer())

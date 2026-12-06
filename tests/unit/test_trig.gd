@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 ## core/ 는 float 를 못 쓰므로 sin/cos 은 커밋된 표에서 온다. 표는 tools/gen_trig.py 정본.
 
 const TOL := 1  # Fx(1e-3) 반올림 여유
+const GOLDEN_TRIG := "res://tests/golden/trig.json"
 
 
 func test_T0_05a_lut_matches_python_mathlib() -> void:
@@ -38,3 +39,50 @@ func test_T0_05c_interpolates_between_grid_points() -> void:
 func test_T0_05d_clamps_out_of_range_angles() -> void:
 	assert_that(Trig.sin_deg(-5_000)).is_equal(0)
 	assert_that(Trig.sin_deg(200_000)).is_equal(Trig.sin_deg(90_000))
+
+
+func test_T0_05e_sin_and_cos_match_golden() -> void:
+	var cases := _trig_golden_cases()
+	assert_that(cases.size()).override_failure_message(
+		"trig 골든 파일이 없거나 케이스 부족 (size=%d)" % cases.size()
+	).is_greater_equal(381)
+
+	var grid_count := 0
+	var interior_count := 0
+	for i in cases.size():
+		var entry: Dictionary = cases[i]
+		var deg_fx := int(entry["deg_fx"])
+		var want_sin := int(entry["sin_fx"])
+		var want_cos := int(entry["cos_fx"])
+		assert_that(deg_fx).is_between(0, 90_000)
+		if deg_fx % TrigLut.DEG_PER_STEP_FX == 0:
+			grid_count += 1
+		else:
+			interior_count += 1
+
+		var got_sin := Trig.sin_deg(deg_fx)
+		if got_sin != want_sin:
+			assert_that(got_sin).override_failure_message(
+				"trig golden[%d]: Trig.sin_deg(%d) got %d, want %d" % [i, deg_fx, got_sin, want_sin]
+			).is_equal(want_sin)
+
+		var got_cos := Trig.cos_deg(deg_fx)
+		if got_cos != want_cos:
+			assert_that(got_cos).override_failure_message(
+				"trig golden[%d]: Trig.cos_deg(%d) got %d, want %d" % [i, deg_fx, got_cos, want_cos]
+			).is_equal(want_cos)
+
+	assert_that(grid_count).override_failure_message("0.5도 격자점 181개 전부 필요").is_equal(TrigLut.STEPS)
+	assert_that(interior_count).override_failure_message("격자 사이 값 최소 200개 필요").is_greater_equal(200)
+
+
+func _trig_golden_cases() -> Array:
+	var f := FileAccess.open(GOLDEN_TRIG, FileAccess.READ)
+	assert_that(f).override_failure_message("%s 없음" % GOLDEN_TRIG).is_not_null()
+	if f == null:
+		return []
+	var parsed = JSON.parse_string(f.get_as_text())
+	if not (parsed is Dictionary) or not parsed.has("cases"):
+		return []
+	var cases = parsed["cases"]
+	return cases if cases is Array else []
