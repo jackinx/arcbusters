@@ -6,6 +6,7 @@
 ## 프로젝트
 턴제 2D 포격 게임. Godot 4.7.2 / GDScript / Android. 3분 매치, 12유닛, P2W 없음.
 정본: `docs/00_MASTER_PLAN_v2.md` · 공통 컨텍스트: `docs/COMMON_CONTEXT.md` · 구조: `docs/09_MULTI_AI_OPS.md`
+**세션 시작 시 `docs/REQ_PROTOCOL.md`(상시 지시 PROTO-REQ)도 읽는다** — 요청 대기열·응답 규칙(`status: blocked` 포함).
 
 ## 빌드·검증 (이 명령만 신뢰한다)
 ```bash
