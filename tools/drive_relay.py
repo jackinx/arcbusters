@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Google Drive 릴레이 — git이 닿지 않는 웹 AI와 문서를 주고받는다.
+"""Google Drive 릴레이 v2 — 방향을 구분한다.
 
-구조 (Drive):
-  ArcBusters/context/<role>/00_COMMON.md   ← 각 역할이 읽는 공통 컨텍스트 (읽기 전용)
-  ArcBusters/out/<role>/                   ← 그 역할의 산출물 (웹 AI가 여기에 저장)
-  ArcBusters/inbox/                        ← 웹 AI → 우리 쪽으로 오는 파일
+- push: 로컬 산출물을 올리고 매니페스트에 기록한다.
+- pull: 내가 올린 파일은 건너뛰고, 남이 올린 것만 docs/inbox 로 가져온다.
+- 기본 감시 대상: inbox 전체 + out/instinct, out/muse (원격에서 작업하는 역할만)
 
 사용:
-  python3 tools/drive_relay.py init      # 폴더 생성 + 컨텍스트 업로드 + .drive_ids 기록
-  python3 tools/drive_relay.py push [role ...]   # docs/<role>/out → Drive
-  python3 tools/drive_relay.py pull      # Drive inbox → docs/inbox/
-  python3 tools/drive_relay.py status     # 설정/인증 상태 확인
+  python3 tools/drive_relay.py init
+  python3 tools/drive_relay.py push [role ...]
+  python3 tools/drive_relay.py pull [--quiet]   # --quiet: 새 파일 없으면 침묵(크론용)
+  python3 tools/drive_relay.py status
 
 인증: Hermes google-workspace 토큰을 그대로 쓴다(별도 로그인 없음).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -24,12 +24,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IDS_FILE = ROOT / ".drive_ids.json"
+STATE_FILE = ROOT / ".drive_state.json"
 GAPI = Path(os.environ.get(
     "GAPI_SCRIPT",
     r"C:/Users/jacki/AppData/Local/hermes/skills/productivity/google-workspace/scripts/google_api.py",
 ))
 PY = os.environ.get("GAPI_PYTHON") or sys.executable
 ROLES = ["instinct", "chatgpt", "gemini", "muse", "hermes"]
+WATCH_ROLES = [r.strip() for r in os.environ.get("RELAY_WATCH_ROLES", "instinct,muse").split(",") if r.strip()]
 FOLDER_MIME = "application/vnd.google-apps.folder"
 
 
@@ -49,12 +51,23 @@ def gapi(*args: str) -> dict | list:
         raise RuntimeError(f"JSON 아님: {out[:400]}")
 
 
-def ids() -> dict:
-    return json.loads(IDS_FILE.read_text(encoding="utf-8")) if IDS_FILE.exists() else {}
+def md5(path: Path) -> str:
+    return hashlib.md5(path.read_bytes()).hexdigest()
 
 
-def save_ids(d: dict) -> None:
-    IDS_FILE.write_text(json.dumps(d, indent=2), encoding="utf-8")
+def load(path: Path, default: dict) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def save(path: Path, data: dict) -> None:
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def folders() -> dict:
+    d = load(IDS_FILE, {})
+    if not d:
+        raise RuntimeError("먼저 init 을 실행하라")
+    return d
 
 
 def find_folder(name: str, parent: str | None) -> str | None:
@@ -75,18 +88,22 @@ def ensure_folder(name: str, parent: str | None) -> str:
     return fid
 
 
-def upload(parent: str, path: Path, name: str | None = None) -> None:
-    """같은 이름이 있으면 휴지통으로 보내고 새로 올린다(Drive는 덮어쓰기가 없다)."""
+def upload(parent: str, path: Path, name: str | None = None) -> str:
+    """같은 이름은 휴지통으로 보내고 새로 올린다(Drive에 덮어쓰기 없음). 매니페스트 기록."""
     name = name or path.name
     q = f"name = '{name}' and '{parent}' in parents and trashed = false"
     old = gapi("drive", "search", q, "--raw-query", "--max", "1")
     if old:
         gapi("drive", "delete", old[0]["id"])
-    gapi("drive", "upload", str(path), "--name", name, "--parent", parent)
+    fid = gapi("drive", "upload", str(path), "--name", name, "--parent", parent)["id"]
+    st = load(STATE_FILE, {"pushed": {}})
+    st["pushed"][name] = {"md5": md5(path), "drive_id": fid}
+    save(STATE_FILE, st)
+    return fid
 
 
 def cmd_init() -> None:
-    d = ids()
+    d = load(IDS_FILE, {})
     root = ensure_folder("ArcBusters", None)
     d["root"] = root
     for sub in ("inbox", "out", "context"):
@@ -94,24 +111,23 @@ def cmd_init() -> None:
     for r in ROLES:
         d[f"out_{r}"] = ensure_folder(r, d["out"])
         d[f"context_{r}"] = ensure_folder(r, d["context"])
-    save_ids(d)
+    save(IDS_FILE, d)
 
     for r in ROLES:
-        src = ROOT / "docs" / r / "00_COMMON.md"
-        if src.exists():
-            upload(d["context_" + r], src)
-            print(f"  ↑ context/{r}/00_COMMON.md")
-        # 이번 스프린트에서 그 역할이 할 일도 같이 올린다
-        for req in sorted((ROOT / "docs" / r / "requests").glob("*.md")):
-            upload(d["context_" + r], req)
-            print(f"  ↑ context/{r}/{req.name}")
+        sources = [
+            ROOT / "docs" / r / "00_COMMON.md",
+            *sorted((ROOT / "docs" / r / "requests").glob("*.md")),
+            *sorted((ROOT / "docs" / r).glob("HANDOFF*.md")),
+        ]
+        for src in sources:
+            if src.exists():
+                upload(d[f"context_{r}"], src)
+                print(f"  ↑ context/{r}/{src.name}")
     print(f"완료. 폴더 ID는 {IDS_FILE.name} 에 저장(깃 제외).")
 
 
 def cmd_push(roles: list[str]) -> None:
-    d = ids()
-    if not d:
-        raise RuntimeError("먼저 init 을 실행하라")
+    d = folders()
     for r in roles or ROLES:
         out = ROOT / "docs" / r / "out"
         files = sorted(out.glob("*.md"))
@@ -123,22 +139,46 @@ def cmd_push(roles: list[str]) -> None:
             print(f"  ↑ out/{r}/{f.name}")
 
 
-def cmd_pull() -> None:
-    d = ids()
+def cmd_pull(quiet: bool = False) -> int:
+    d = folders()
+    st = load(STATE_FILE, {"pushed": {}})
+    pushed = st.get("pushed", {})
     inbox = ROOT / "docs" / "inbox"
     inbox.mkdir(parents=True, exist_ok=True)
-    res = gapi("drive", "search", f"'{d['inbox']}' in parents and trashed = false", "--raw-query", "--max", "50")
-    if not res:
-        print("  - inbox 비어 있음")
-        return
-    for f in res:
-        name = f["name"]
-        if not name.endswith(".md"):
-            print(f"  ? {name} (md 아님, 건너뜀)")
-            continue
-        target = inbox / name
-        gapi("drive", "download", f["id"], "--output", str(target))
-        print(f"  ↓ inbox/{name} → docs/inbox/{name}")
+    tmp = ROOT / ".drive_tmp"
+    tmp.mkdir(exist_ok=True)
+
+    sources = [("inbox", d["inbox"])] + [(r, d[f"out_{r}"]) for r in WATCH_ROLES]
+    new_files: list[str] = []
+
+    for label, fid in sources:
+        for f in gapi("drive", "search", f"'{fid}' in parents and trashed = false",
+                      "--raw-query", "--max", "50"):
+            name = f["name"]
+            if not name.endswith(".md"):
+                continue
+            entry = pushed.get(name) or {}
+            if entry.get("drive_id") == f["id"]:
+                continue  # 내가 올린 그 파일
+            local_tmp = tmp / name
+            gapi("drive", "download", f["id"], "--output", str(local_tmp))
+            if not local_tmp.exists():
+                continue
+            if entry.get("md5") == md5(local_tmp):
+                local_tmp.unlink(missing_ok=True)
+                continue  # 이름·내용이 내 업로드와 동일
+            target = inbox / (f"{label}__{name}" if label != "inbox" else name)
+            if target.exists() and md5(target) == md5(local_tmp):
+                local_tmp.unlink(missing_ok=True)
+                continue
+            local_tmp.replace(target)
+            new_files.append(str(target.relative_to(ROOT)))
+
+    if new_files:
+        print("\n".join(f"NEW {p}" for p in new_files))
+    elif not quiet:
+        print("새 파일 없음")
+    return 0
 
 
 def cmd_status() -> None:
@@ -147,30 +187,33 @@ def cmd_status() -> None:
     except RuntimeError as e:
         print(f"인증 실패: {e}")
         return
-    d = ids()
-    print(f"Drive 접근: OK (ArcBusters {'있음' if who else '없음'})")
-    print(f"폴더 ID 파일: {'있음' if d else '없음 → init 필요'}")
+    d = load(IDS_FILE, {})
+    st = load(STATE_FILE, {"pushed": {}})
+    print(f"Drive: OK ({'ArcBusters 있음' if who else '없음'}) | 감시: {', '.join(WATCH_ROLES)} "
+          f"| 업로드 기록: {len(st.get('pushed', {}))}개")
     for r in ROLES:
-        n = len(list((ROOT / 'docs' / r / 'out').glob('*.md')))
-        print(f"  {r:<9} out/ {n}개")
+        n = len(list((ROOT / "docs" / r / "out").glob("*.md")))
+        print(f"  {r:<9} out/ {n}개{'  (pull 감시)' if r in WATCH_ROLES else ''}")
 
 
 def main() -> int:
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    cmd = args[0] if args else "status"
     try:
         if cmd == "init":
             cmd_init()
         elif cmd == "push":
-            cmd_push(sys.argv[2:])
+            cmd_push(args[1:])
         elif cmd == "pull":
-            cmd_pull()
+            return cmd_pull(quiet="--quiet" in flags)
         elif cmd == "status":
             cmd_status()
         else:
             print(__doc__)
             return 2
     except RuntimeError as e:
-        print(f"오류: {e}")
+        print(f"오류: {e}", file=sys.stderr)
         return 1
     return 0
 

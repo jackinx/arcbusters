@@ -22,3 +22,6 @@ art/_newunits_check.html
 
 # Drive 릴레이 폴더 ID (로컬 전용)
 .drive_ids.json
+
+.drive_state.json
+.drive_tmp/
