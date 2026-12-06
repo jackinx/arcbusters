@@ -1,4 +1,10 @@
 {
+  "_status": "PROVISIONAL — 아래 _issues 값은 기획 확정 전 잠정값이다. docs/KNOWN_ISSUES.md 를 보라. 확정 전에는 G2 서명(태그) 금지.",
+  "_issues": {
+    "crater_depth_px": "KI-01",
+    "bases.hp": "KI-02",
+    "terrain": "KI-03"
+  },
   "mode": 0,
   "terrain": {
     "step_px": 8,
