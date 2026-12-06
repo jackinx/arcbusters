@@ -22,6 +22,14 @@ func test_T0_01_div_rounds_half_away_from_zero() -> void:
 	assert_that(Fx.div(0, 7000)).is_equal(0)
 
 
+func test_T0_01_of_scales_and_rounds() -> void:
+	# 경계 변환: 실수 → Fx. core 밖에서만 쓰지만, 규칙은 여기서 고정한다.
+	assert_that(Fx.of(0.0)).is_equal(0)
+	assert_that(Fx.of(1.5)).is_equal(1500)
+	assert_that(Fx.of(-0.25)).is_equal(-250)
+	assert_that(Fx.of(2.0004)).is_equal(2000)
+
+
 func test_T0_02_sqrt_is_integer_floor_in_fx_scale() -> void:
 	assert_that(Fx.sqrt(0)).is_equal(0)
 	assert_that(Fx.sqrt(1000)).is_equal(1000)          # sqrt(1.0) = 1.0

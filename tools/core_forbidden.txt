@@ -1,0 +1,14 @@
+# core/ 에서 금지되는 토큰 (한 줄에 하나)
+# 이 파일이 단일 원본이다: tools/lint_core.py 와 tests/lint/test_core_purity.gd 가 같이 읽는다.
+float(
+Vector2
+Vector3
+randf(
+randi(
+randf_range(
+Node2D
+Sprite2D
+_process(
+get_tree(
+Time.get_ticks
+OS.get_ticks
