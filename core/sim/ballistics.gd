@@ -99,10 +99,18 @@ static func simulate(shot: Dictionary, world: Dictionary, units_cfg: Array) -> D
 	var effects: Array = []
 	var damage: Array = []
 
+	# 기반(구조물)에 닿은 탄은 구조물이 흡수한다 — 지형을 파지 않는다 (스펙 T1.17).
+	var absorbed_by_base := false
+	for b in world["bases"]:
+		if absi(pos_x - int(b["x_fx"])) <= int(b.get("r_fx", 0)):
+			absorbed_by_base = true
+			break
+
+	if crater_r > 0 and str(ud.get("ability_key", "")) == "lava_zone":
+		crater_r = lava_radius_fx(crater_r)
+
 	var carved := 0
-	if crater_r > 0:
-		if str(ud.get("ability_key", "")) == "lava_zone":
-			crater_r = lava_radius_fx(crater_r)
+	if crater_r > 0 and not absorbed_by_base:
 		carved = terrain.carve(pos_x, crater_r, depth)
 
 	var splash_r := Fx.of(ud["splash_r"])

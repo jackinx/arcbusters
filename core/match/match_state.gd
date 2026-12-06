@@ -63,6 +63,7 @@ func _build_world(seed_value: int) -> void:
 			"team": team,
 			"x_fx": int(bx[team]) * 1000,
 			"hp": int(world_cfg["bases"]["hp"]),
+			"r_fx": int(world_cfg["bases"]["r_px"]) * 1000,
 		})
 
 	world = {

@@ -121,7 +121,7 @@ func test_T2_10_carving_at_map_edge_only_touches_valid_samples() -> void:
 	assert_that(m2.size()).is_equal(m.size())
 
 
-func test_T2_11_invalid_depth_is_rejected_explicitly() -> void:
+func test_T2_11b_invalid_depth_is_rejected_explicitly() -> void:
 	var m := Fixtures.flat_map(400)
 	var before := m.hash()
 	assert_that(m.carve(400_000, 50_000, 0)).is_equal(-1)
@@ -138,3 +138,12 @@ func test_T2_13_overlapping_carve_order_swap_matches() -> void:
 	b.carve(450_000, 100_000, 60_000)
 	b.carve(400_000, 100_000, 60_000)
 	assert_that(a.hash()).is_equal(b.hash())
+
+func test_T2_12_repeated_identical_carves_keep_hash_stable() -> void:
+	# 스펙: 동일 크레이터 반복 적용 후에도 해시가 그대로다 (멱등이 상태 수준에서 성립).
+	var m := Fixtures.flat_map(400)
+	m.carve(300_000, 60_000, 40_000)
+	var once := m.hash()
+	for i in 3:
+		m.carve(300_000, 60_000, 40_000)
+		assert_that(m.hash()).override_failure_message("%d회째 재적용에서 해시 변동" % (i + 1)).is_equal(once)

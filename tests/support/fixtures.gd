@@ -82,7 +82,12 @@ static func _skeleton() -> Dictionary:
 	var bases: Array = []
 	var bx: Array = cfg["bases"]["x_px"]
 	for team in 2:
-		bases.append({"team": team, "x_fx": int(bx[team]) * 1000, "hp": int(cfg["bases"]["hp"])})
+		bases.append({
+			"team": team,
+			"x_fx": int(bx[team]) * 1000,
+			"hp": int(cfg["bases"]["hp"]),
+			"r_fx": int(cfg["bases"]["r_px"]) * 1000,
+		})
 	return {
 		"mode": 0,
 		"width_fx": width_fx,

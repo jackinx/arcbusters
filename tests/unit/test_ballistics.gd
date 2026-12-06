@@ -244,3 +244,71 @@ func _shot(actor: int, angle_fx: int, power_fx: int, turn: int = 0) -> Dictionar
 
 func _sim(world: Dictionary, shot: Dictionary) -> Dictionary:
 	return Ballistics.simulate(shot, world, Fixtures.units())
+
+func test_T1_17_base_hit_leaves_terrain_hash_unchanged() -> void:
+	# 스펙 spec_terrain_v1: 기반 피격은 기반 HP만 줄이고 높이맵은 그대로다 (구조물이 흡수).
+	var w := Fixtures.flat_world(0)
+	var r0: Dictionary = _sim(w, _shot(0, 45_000, 70_000))
+	var impact: Dictionary = r0["impact"]
+	w["bases"][1]["x_fx"] = int(impact["x_fx"])
+	var map: HeightMap = w["terrain"]
+	var before_hash := map.hash()
+	var r: Dictionary = _sim(w, _shot(0, 45_000, 70_000))
+	var base_dmg := 0
+	for d in r["damage"] as Array:
+		if int(d["target_kind"]) == 1 and int(d["target_id"]) == 1:
+			base_dmg = int(d["amount"])
+	assert_that(base_dmg).override_failure_message("기반 피해 이벤트 없음").is_greater(0)
+	assert_that(int(r["terrain_delta"])).override_failure_message("기반 피격인데 지형이 파였다").is_equal(0)
+	assert_that(int(r["terrain_hash"])).override_failure_message("기반 피격인데 높이맵 해시가 변했다").is_equal(before_hash)
+
+
+func test_T1_18_friendly_damage_is_floored_half_of_odd_damage() -> void:
+	# 홀수 피해에서 1/2 는 반올림이 아니라 내림이어야 한다 (81 -> 40, 41 아님).
+	var w := Fixtures.flat_world(0)
+	var map: HeightMap = w["terrain"]
+	var r0: Dictionary = _sim(w, _shot(0, 45_000, 70_000))
+	var impact: Dictionary = r0["impact"]
+	var ix := int(impact["x_fx"])
+	var ground := map.height_at(ix)
+	w["units"].append({"id": 2, "team": 0, "x_fx": ix - 30_000, "y_fx": ground,
+		"hp": 320, "max_hp": 320, "unit_def": 0, "cooldown": 0})
+	w["units"][1]["x_fx"] = ix + 30_000
+	w["units"][1]["y_fx"] = ground
+
+	# 내림과 반올림을 구분하려면 피해가 홀수여야 한다 -> base_damage 를 스캔해 홀수 케이스를 고정한다.
+	var cfg: Array = Fixtures.units().duplicate(true)
+	var ally := -1
+	var enemy := -1
+	for bd in range(100, 131):
+		cfg[0]["base_damage"] = bd
+		var probe: Dictionary = Ballistics.simulate(_shot(0, 45_000, 70_000), w, cfg)
+		var a := -1
+		var e := -1
+		for d in probe["damage"] as Array:
+			if int(d["target_kind"]) != 0:
+				continue
+			if int(d["target_id"]) == 2:
+				a = int(d["amount"])
+			elif int(d["target_id"]) == 1:
+				e = int(d["amount"])
+		if e % 2 == 1:
+			ally = a
+			enemy = e
+			break
+
+	assert_that(enemy).override_failure_message("홀수 피해 케이스를 못 만들었다 (100~130 스캔)").is_greater(0)
+	assert_that(enemy % 2).override_failure_message("피해가 짝수면 내림 검증이 무의미: %d" % enemy).is_equal(1)
+	assert_that(ally).override_failure_message("아군 내림 실패: ally %d vs enemy %d" % [ally, enemy]).is_equal(enemy / 2)
+	assert_that(ally * 2).override_failure_message("반올림이 일어났다: ally %d, enemy %d" % [ally, enemy]).is_equal(enemy - 1)
+
+
+func test_T2_11_narrow_wall_is_not_tunneled_at_high_speed() -> void:
+	# 폭 1px 벽: 8ms 스텝(≈5px)으로는 통과해 버린다. 1px 세분화면 반드시 걸린다.
+	var w := Fixtures.flat_world(0)
+	var map: HeightMap = w["terrain"]
+	map.apply_wall(640_000, 1_000, 300_000, 1)
+	var r: Dictionary = _sim(w, _shot(0, 45_000, 70_000))
+	assert_that(bool(r["hit"])).is_true()
+	var ix := int(r["impact"]["x_fx"])
+	assert_that(ix).override_failure_message("1px 벽을 통과했다 (터널링): impact x=%d" % ix).is_between(640_000, 642_000)
