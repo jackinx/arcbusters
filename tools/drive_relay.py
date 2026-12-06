@@ -25,10 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 IDS_FILE = ROOT / ".drive_ids.json"
 STATE_FILE = ROOT / ".drive_state.json"
-GAPI = Path(os.environ.get(
-    "GAPI_SCRIPT",
-    r"C:/Users/jacki/AppData/Local/hermes/skills/productivity/google-workspace/scripts/google_api.py",
-))
+# 기본 경로는 로컬 환경변수에서 만든다 — 저장소에 사용자 홈 경로를 하드코딩하지 않는다.
+_DEFAULT_GAPI = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))     / "hermes" / "skills" / "productivity" / "google-workspace" / "scripts" / "google_api.py"
+GAPI = Path(os.environ.get("GAPI_SCRIPT", _DEFAULT_GAPI))
 PY = os.environ.get("GAPI_PYTHON") or sys.executable
 ROLES = ["instinct", "chatgpt", "gemini", "muse", "hermes"]
 WATCH_ROLES = [r.strip() for r in os.environ.get("RELAY_WATCH_ROLES", "instinct,muse").split(",") if r.strip()]

@@ -3,7 +3,8 @@
 # 새 파일이 있으면 "NEW docs/inbox/..." 를 출력 → 크론이 그대로 전달.
 set -uo pipefail
 REPO="/c/workspace/arcbusters"
-PY="C:/Users/jacki/AppData/Local/hermes/installs/3c1fcfa6697ddba0/environments/36287c2facf14ddda95b6a825ce61043/venv/Scripts/python.exe"
+# 로컬 venv 경로는 환경변수로 (공개 저장소에 사용자 경로를 남기지 않는다)
+PY="${HERMES_PY:-python3}"
 
 [ -d "$REPO" ] || { echo "ArcBusters 저장소 없음: $REPO"; exit 0; }
 cd "$REPO" || exit 0
