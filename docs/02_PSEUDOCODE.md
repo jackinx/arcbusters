@@ -109,27 +109,31 @@ static func sin_deg(deg_fx: int) -> int:
 
 **골든벡터:** `tests/golden/fx_sqrt.json` (0~1e6, 1000개), `trig.json`.
 
-## 2. M0 — rng.gd (PCG32)
+## 2. M0 — rng.gd (xorshift32)
 
 ```gdscript
 class DetRng:
+    const MASK32 := 0xFFFFFFFF
+    const WARMUP := 8
     var state: int
-    var inc: int
-    func _init(seed: int, seq: int = 54):
-        state = 0; inc = (seq << 1) | 1
-        next_u32(); state += seed; next_u32()
+    func _init(seed: int = 1):
+        state = seed & MASK32
+        if state == 0: state = 0x9E3779B9           # 0 은 고정점
+        for i in WARMUP: next_u32()
     func next_u32() -> int:
-        var old := state
-        state = old * 6364136223846793005 + inc     # 64bit wrap 기대
-        var xorshifted := ((old >> 18) ^ old) >> 27
-        var rot := old >> 59
-        return ((xorshifted >> rot) | (xorshifted << ((32 - rot) & 31))) & 0xFFFFFFFF
+        var x := state
+        x = (x ^ ((x << 13) & MASK32)) & MASK32
+        x = (x ^ (x >> 17)) & MASK32
+        x = (x ^ ((x << 5) & MASK32)) & MASK32
+        state = x
+        return x
     func range_fx(lo: int, hi: int) -> int:          # [lo, hi)
+        if hi <= lo: return lo
         return lo + int((next_u32() * (hi - lo)) / 4294967296)
     func gaussian_fx(sigma: int) -> int:             # Box-Muller, 결정적
 ```
 
-> 64bit wrap이 GDScript에서 보장되는지 **T0.03이 유일한 증거**다. 실패하면 정수 난수를 직접 구현한다.
+> xorshift32 는 모든 단계를 32bit 마스킹하므로 GDScript int64 wrap 에 의존하지 않고 파이썬 생성기·서버와 같은 값을 낸다. 골든: `tests/golden/rng_seed42.json` (T0.03).
 
 ## 3. M0 — codec.gd
 
@@ -138,7 +142,7 @@ class DetRng:
 func encode_world(w: WorldState) -> PackedByteArray
 func decode_world(b: PackedByteArray) -> WorldState
 func encode_shot(s: ShotInput) -> PackedByteArray
-func fnv1a64(bytes: PackedByteArray) -> int      # state_hash / trajectory_hash
+func fnv1a32(bytes: PackedByteArray) -> int      # state_hash / trajectory_hash. offset 2166136261, prime 16777619, 각 단계 & 0xFFFFFFFF
 ```
 
 규칙: Dictionary는 키 정렬 후 기록. 배열 순서는 의미 있음(정렬 금지).
@@ -174,7 +178,7 @@ class HeightMap:
     func apply_wall(x_fx, w_fx, height_fx, ttl): ...
     func tick_turn() -> void:  # wall ttl 감소, 만료 제거
     func hash() -> int:
-        return fnv1a64(h.to_byte_array())
+        return fnv1a32(h.to_byte_array())
 ```
 
 **불변식:** `h[i] ∈ [MIN_H, BASE_FLOOR]`. 파기는 단조(깊어지기만) — T2.01/T2.03의 근거.
