@@ -150,6 +150,57 @@ static func simulate(shot: Dictionary, world: Dictionary, units_cfg: Array) -> D
 			"friendly": int(b["team"]) == shooter_team,
 		})
 
+	# 테슬라 연쇄 (spec v1.3 §10.2): 기본 피해 후 140px 이내 최근접 적에게 55% → 25%.
+	# 홉 합계 100+55+25 = 180 = 단일 턴 상한과 일치한다. 대상별 누적은 180 으로 클램프.
+	var chain_count := int(ud.get("chain_count", 0))
+	if chain_count > 0:
+		var ratios: Array = ud.get("chain_ratios", [])
+		var chain_range_fx := Fx.of(ud.get("chain_range", 0))
+		var from_x := pos_x
+		var from_y := pos_y
+		var already := {}
+		for hop in mini(chain_count, ratios.size()):
+			var best_id := -1
+			var best_x := 0
+			var best_y := 0
+			var best_d := 0x7FFFFFFF
+			for u in world["units"]:
+				if int(u["hp"]) <= 0 or int(u["team"]) == shooter_team:
+					continue
+				if already.has(int(u["id"])):
+					continue
+				var d := distance_fx(from_x, from_y, int(u["x_fx"]), int(u["y_fx"]))
+				if d <= chain_range_fx and d < best_d:
+					best_d = d
+					best_id = int(u["id"])
+					best_x = int(u["x_fx"])
+					best_y = int(u["y_fx"])
+			if best_id < 0:
+				break
+			already[best_id] = true
+			var ratio_fx := Fx.of(ratios[hop])
+			var amt := (base_damage * ratio_fx + Fx.HALF) / Fx.SCALE
+			if amt <= 0:
+				continue
+			# 같은 대상이 이미 스플래시로 맞았다면 합계를 180 이하로 유지한다.
+			var prior := 0
+			for d2 in damage as Array:
+				if int(d2["target_kind"]) == 0 and int(d2["target_id"]) == best_id:
+					prior += int(d2["amount"])
+			amt = clampi(amt, 0, maxi(0, MAX_TARGET_DAMAGE - prior))
+			if amt <= 0:
+				break
+			damage.append({
+				"target_kind": 0,
+				"target_id": best_id,
+				"amount": amt,
+				"source_team": shooter_team,
+				"friendly": false,
+				"chain_hop": hop + 1,
+			})
+			from_x = best_x
+			from_y = best_y
+
 	if str(ud.get("ability_key", "")) == "lava_zone":
 		effects.append({
 			"kind": KIND_LAVA,

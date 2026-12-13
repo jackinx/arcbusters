@@ -312,3 +312,60 @@ func test_T2_11_narrow_wall_is_not_tunneled_at_high_speed() -> void:
 	assert_that(bool(r["hit"])).is_true()
 	var ix := int(r["impact"]["x_fx"])
 	assert_that(ix).override_failure_message("1px 벽을 통과했다 (터널링): impact x=%d" % ix).is_between(640_000, 642_000)
+
+
+## T3.08 — 테슬라 2연쇄 55% → 25% (spec v1.3 §10.2, 합계 180).
+## 스플래시(70px) 밖·연쇄 사거리(140px) 안에 적 2기를 두어 연쇄만 분리해 본다.
+func test_T3_08_tesla_chains_two_hops_with_fixed_ratios() -> void:
+	var w := Fixtures.flat_world(0)
+	var cfg := Fixtures.units()
+	var tesla_def := 3                       # data/units.json index: volcano, zephyr, moldy, tesla
+	w["units"][0]["unit_def"] = tesla_def
+	w["units"][0]["hp"] = int(cfg[tesla_def]["hp"])
+	w["units"][0]["max_hp"] = int(cfg[tesla_def]["hp"])
+	var map: HeightMap = w["terrain"]
+	var r0: Dictionary = Ballistics.simulate(_shot(0, 45_000, 70_000), w, cfg)
+	var ix := int(r0["impact"]["x_fx"])
+
+	w["units"][1]["x_fx"] = ix + 80_000      # 80px: 스플래시 70 밖, 연쇄 140 안
+	w["units"][1]["y_fx"] = map.height_at(ix + 80_000)
+	w["units"].append({"id": 2, "team": 1, "x_fx": ix + 150_000, "y_fx": map.height_at(ix + 150_000),
+		"hp": 300, "max_hp": 300, "unit_def": 0, "cooldown": 0})
+
+	var r: Dictionary = Ballistics.simulate(_shot(0, 45_000, 70_000), w, cfg)
+	var hop1 := -1
+	var hop2 := -1
+	var splash_dmg := 0
+	for d in r["damage"] as Array:
+		if int(d["target_kind"]) != 0:
+			continue
+		var hop := int(d.get("chain_hop", 0))
+		if hop == 1:
+			hop1 = int(d["amount"])
+		elif hop == 2:
+			hop2 = int(d["amount"])
+		elif int(d["target_id"]) == 1:
+			splash_dmg = int(d["amount"])
+	assert_that(splash_dmg).override_failure_message("80px 거리는 스플래시 피해가 없어야 한다").is_equal(0)
+	assert_that(hop1).override_failure_message("1차 연쇄(55%%) 없음").is_equal(55)
+	assert_that(hop2).override_failure_message("2차 연쇄(25%%) 없음").is_equal(25)
+	assert_that(hop1 + hop2).override_failure_message("연쇄 합계가 180 캡 안이어야 한다").is_less_equal(Ballistics.MAX_TARGET_DAMAGE)
+
+
+## T3.09 — 연쇄 사거리 밖이면 홉이 생략된다.
+func test_T3_09_tesla_chain_range_is_140px() -> void:
+	var w := Fixtures.flat_world(0)
+	var cfg := Fixtures.units()
+	w["units"][0]["unit_def"] = 3
+	w["units"][0]["hp"] = int(cfg[3]["hp"])
+	w["units"][0]["max_hp"] = int(cfg[3]["hp"])
+	var map: HeightMap = w["terrain"]
+	var r0: Dictionary = Ballistics.simulate(_shot(0, 45_000, 70_000), w, cfg)
+	var ix := int(r0["impact"]["x_fx"])
+	w["units"][1]["x_fx"] = ix + 200_000     # 200px: 사거리 밖
+	w["units"][1]["y_fx"] = map.height_at(ix + 200_000)
+	var r: Dictionary = Ballistics.simulate(_shot(0, 45_000, 70_000), w, cfg)
+	for d in r["damage"] as Array:
+		assert_that(int(d.get("chain_hop", 0))).override_failure_message(
+			"140px 밖인데 연쇄가 발생했다"
+		).is_equal(0)

@@ -5,7 +5,7 @@ extends RefCounted
 
 const TURN_MS_1V1 := 15_000
 const TURN_MS_TEAM := 12_000
-const GRACE_MS := 3_000
+## +3초 조준 유예는 폐기됐다 (REQ-003 #1.5, spec v1.3 §10.1). 턴은 엄격히 15초다.
 const MAX_TURNS := 30
 const AUTO_FIRE_POWER := 25_000
 
@@ -20,7 +20,6 @@ var world: Dictionary = {}
 var units_cfg: Array = []
 var world_cfg: Dictionary = {}
 var turn_deadline_ms: int = 0
-var grace_used := false
 var current_angle_fx := 45_000
 var replay: Array = []
 
@@ -126,21 +125,12 @@ func begin_turn(actor: int, now_ms: int) -> void:
 	world["phase"] = PHASE_AIM
 	world["turn_owner"] = actor
 	turn_deadline_ms = now_ms + _turn_ms()
-	grace_used = false
 	world["terrain"].tick_turn()
 	_apply_lava()
 	_check_end(now_ms)
 
 
-## 조준 첫 입력: 턴 시간 +3초 1회 (T4.01).
-func on_first_aim_input(now_ms: int) -> void:
-	if grace_used:
-		return
-	grace_used = true
-	turn_deadline_ms += GRACE_MS
-
-
-## 시간 초과 시 자동 발사 (T4.03).
+## 시간 초과 시 자동 발사 (T4.03/T4.10). 현재 각도 + 파워 25%.
 func tick(now_ms: int) -> Dictionary:
 	if int(world["phase"]) != PHASE_AIM:
 		return {"ok": false, "code": "ERR_PHASE"}

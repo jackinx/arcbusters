@@ -84,7 +84,6 @@ func _result_text() -> String:
 
 func _aim(delta_fx: int) -> void:
 	aim_angle = clampi(aim_angle + delta_fx, 0, 90_000)
-	m.on_first_aim_input(_now_ms())
 	_update_labels()
 	queue_redraw()
 

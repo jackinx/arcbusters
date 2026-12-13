@@ -6,13 +6,18 @@ const MISS_ANGLE := 85_000   # 위로 이탈 → 피해 0
 const MISS_POWER := 100_000
 
 
-func test_T4_01_turn_deadline_is_15s_plus_one_grace() -> void:
+func test_T4_01_turn_deadline_is_strictly_15s() -> void:
+	# REQ-003 #1.5 / spec v1.3 §10.1: +3초 유예 폐기. 12턴 × 15초 = 180초(KI-05).
 	var m := Fixtures.match_1v1()
-	assert_that(m.turn_deadline_ms).is_equal(MatchState.TURN_MS_1V1)
-	m.on_first_aim_input(1_000)
-	assert_that(m.turn_deadline_ms).is_equal(MatchState.TURN_MS_1V1 + MatchState.GRACE_MS)
-	m.on_first_aim_input(2_000)  # 유예는 턴당 1회
-	assert_that(m.turn_deadline_ms).is_equal(MatchState.TURN_MS_1V1 + MatchState.GRACE_MS)
+	assert_that(m.turn_deadline_ms).override_failure_message(
+		"유예 없이 정확히 15,000ms 여야 한다"
+	).is_equal(MatchState.TURN_MS_1V1)
+	m.begin_turn(0, 5_000)
+	assert_that(m.turn_deadline_ms).is_equal(5_000 + MatchState.TURN_MS_1V1)
+	# 유예 API 자체가 없어야 한다 (되살아나면 이 줄이 잡는다)
+	assert_that(m.has_method("on_first_aim_input")).override_failure_message(
+		"+3초 유예 API 가 되살아났다"
+	).is_false()
 
 
 func test_T4_03_timeout_triggers_auto_fire_at_25_percent() -> void:
@@ -140,3 +145,26 @@ func test_turn_owner_alternates_between_the_two_units() -> void:
 	assert_that(int(m.world["turn_owner"])).is_equal(1)
 	Fixtures.fire_at(m, int(m.world["units"][0]["x_fx"]), 0)
 	assert_that(int(m.world["turn_owner"])).is_equal(0)
+
+
+## T4.10 (제안) — 시간 초과 자동 발사가 자기 진영에 착탄하는 경우.
+## 일반 피해 규칙(아군·자기 50% 내림, 대상별 180 상한)과 턴 이관이 그대로 적용돼야 한다.
+func test_T4_10_auto_fire_on_own_team_uses_normal_damage_rules() -> void:
+	var m := Fixtures.match_flat(3)
+	m.current_angle_fx = 90_000          # 제자리로 떨어지는 각
+	m.begin_turn(0, 0)
+	var res := m.tick(m.turn_deadline_ms)
+	assert_that(bool(res["ok"])).override_failure_message("자동 발사가 거부됐다").is_true()
+	var result: Dictionary = res["result"]
+	var self_dmg := -1
+	var friendly := false
+	for d in result["damage"] as Array:
+		if int(d["target_kind"]) == 0 and int(d["target_id"]) == 0:
+			self_dmg = int(d["amount"])
+			friendly = bool(d["friendly"])
+	assert_that(self_dmg).override_failure_message("자기 진영 착탄 피해 이벤트가 없다").is_greater(0)
+	assert_that(friendly).override_failure_message("자기 피해인데 friendly=false").is_true()
+	assert_that(self_dmg).override_failure_message(
+		"자기 피해가 50%% 내림을 초과: %d" % self_dmg
+	).is_less_equal(Ballistics.MAX_TARGET_DAMAGE / 2)
+	assert_that(int(m.world["turn_owner"])).override_failure_message("턴 이관 안 됨").is_equal(1)
