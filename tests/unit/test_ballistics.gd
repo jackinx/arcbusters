@@ -369,3 +369,33 @@ func test_T3_09_tesla_chain_range_is_140px() -> void:
 		assert_that(int(d.get("chain_hop", 0))).override_failure_message(
 			"140px 밖인데 연쇄가 발생했다"
 		).is_equal(0)
+
+
+## T3.20 (제안) — 좌우 방향(이슈 #2): facing=-1 이면 궤적이 수평 거울상.
+## 각도 0~90° 는 바라보는 방향 기준이고, 바람은 월드 좌표라 뒤집히지 않는다.
+func test_T3_20_flip_left_mirrors_trajectory() -> void:
+	# 월드 유닛: 팀0 x=120px(왼쪽), 팀1 x=1160px(오른쪽), 맵 1280px 평평 → 중앙 대칭.
+	var w := Fixtures.flat_world(0)
+	var sx0 := int(w["units"][0]["x_fx"])
+	var sx1 := int(w["units"][1]["x_fx"])
+	var right: Dictionary = _sim(w, _shot(0, 45_000, 70_000))
+	var ls := _shot(1, 45_000, 70_000)
+	ls["facing"] = -1
+	var left: Dictionary = _sim(w, ls)
+	assert_that(bool(right["hit"])).override_failure_message("오른쪽 발사가 안 맞았다").is_true()
+	assert_that(bool(left["hit"])).override_failure_message("왼쪽 발사가 안 맞았다").is_true()
+	var dr := int(right["impact"]["x_fx"]) - sx0
+	var dl := sx1 - int(left["impact"]["x_fx"])
+	assert_that(dl).override_failure_message(
+		"좌우 거울상 거리 불일치: 오른쪽 %d vs 왼쪽 %d" % [dr, dl]
+	).is_equal(dr)
+
+	# 바람 +5 (오른쪽으로 부는 바람) → 왼쪽 발사는 월드 기준 +x 로 밀려 사거리가 줄어든다
+	var ww := Fixtures.flat_world(5_000)
+	var lsw := _shot(1, 45_000, 70_000)
+	lsw["facing"] = -1
+	var lw: Dictionary = _sim(ww, lsw)
+	var dl_wind := sx1 - int(lw["impact"]["x_fx"])
+	assert_that(dl_wind).override_failure_message(
+		"바람이 뒤집혔다: 무풍 %d vs 바람 %d (작아야 정상)" % [dl, dl_wind]
+	).is_less(dl)

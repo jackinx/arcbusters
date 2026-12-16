@@ -54,8 +54,13 @@ static func simulate(shot: Dictionary, world: Dictionary, units_cfg: Array) -> D
 
 	var angle := clampi(int(shot["angle_fx"]), 0, 90_000)
 	var power := clampi(int(shot["power_fx"]), 0, 100_000)
+	# 좌우 방향(이슈 #2): facing=-1 이면 바라보는 방향이 왼쪽 → 발사 방향이 수평 거울상.
+	# 각도 0~90° 는 "바라보는 방향 기준"이며, 바람(ax)은 월드 좌표라 뒤집지 않는다.
+	var facing := int(shot.get("facing", 1))
+	if facing != -1:
+		facing = 1
 	var v := Fx.div(Fx.mul(power, POWER_MAX_SPEED), 100_000)
-	var vx := Fx.mul(v, Trig.cos_deg(angle))
+	var vx := Fx.mul(v, Trig.cos_deg(angle)) * facing
 	var vy := -Fx.mul(v, Trig.sin_deg(angle))
 	var ax := wind_accel(int(world["wind_fx"]), Fx.of(ud["wind_coeff"]))
 	var shooter_team := int(unit["team"])

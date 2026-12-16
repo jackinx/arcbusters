@@ -21,6 +21,8 @@ var units_cfg: Array = []
 var world_cfg: Dictionary = {}
 var turn_deadline_ms: int = 0
 var current_angle_fx := 45_000
+## 바라보는 방향: 1 = 오른쪽(기본), -1 = 왼쪽 (이슈 #2). 발사마다 자유롭게 지정한다.
+var current_facing := 1
 var replay: Array = []
 
 
@@ -96,16 +98,23 @@ func submit(shot: Dictionary, now_ms: int) -> Dictionary:
 		return _err("ERR_ANGLE")
 	if power < 0 or power > 100_000:
 		return _err("ERR_POWER")
+	var facing := int(shot.get("facing", current_facing))
+	if facing != 1 and facing != -1:
+		return _err("ERR_FACING")
 
 	current_angle_fx = angle
+	current_facing = facing
+	var sim_shot := shot.duplicate()
+	sim_shot["facing"] = facing
 	world["phase"] = PHASE_RESOLVE
-	var result := Ballistics.simulate(shot, world, units_cfg)
+	var result := Ballistics.simulate(sim_shot, world, units_cfg)
 	_apply(result)
 	replay.append({
 		"turn": int(world["turn_index"]),
 		"actor": int(shot["actor"]),
 		"angle_fx": angle,
 		"power_fx": power,
+		"facing": facing,
 		"hit": bool(result["hit"]),
 		"draw": false,
 	})
@@ -140,6 +149,7 @@ func tick(now_ms: int) -> Dictionary:
 		"actor": int(world["turn_owner"]),
 		"angle_fx": current_angle_fx,
 		"power_fx": AUTO_FIRE_POWER,
+		"facing": current_facing,
 		"item": -1,
 		"client_turn": int(world["turn_index"]),
 	}

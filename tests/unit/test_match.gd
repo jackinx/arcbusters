@@ -168,3 +168,24 @@ func test_T4_10_auto_fire_on_own_team_uses_normal_damage_rules() -> void:
 		"자기 피해가 50%% 내림을 초과: %d" % self_dmg
 	).is_less_equal(Ballistics.MAX_TARGET_DAMAGE / 2)
 	assert_that(int(m.world["turn_owner"])).override_failure_message("턴 이관 안 됨").is_equal(1)
+
+
+## T4.11 (제안) — 좌우 방향(이슈 #2): 방향은 발사마다 자유롭게 지정, 리플레이에 기록, 잘못된 값은 거절.
+func test_T4_11_facing_left_is_free_per_shot_and_recorded() -> void:
+	var m := Fixtures.match_flat(0)
+	m.begin_turn(1, 0)                      # 팀1(오른쪽, x=1160px) 차례로
+	var shot := {"actor": 1, "angle_fx": 45_000, "power_fx": 70_000, "facing": -1,
+		"item": -1, "client_turn": 0}
+	var res := m.submit(shot, 0)
+	assert_that(bool(res["ok"])).override_failure_message("좌향 발사가 거절됐다").is_true()
+	assert_that(int(res["result"]["impact"]["x_fx"])).override_failure_message(
+		"왼쪽을 봤는데 오른쪽으로 날아갔다"
+	).is_less(int(m.world["units"][1]["x_fx"]))
+	assert_that(int(m.replay[0]["facing"])).override_failure_message("리플레이에 방향이 없다").is_equal(-1)
+
+	var m2 := Fixtures.match_flat(0)
+	var bad := {"actor": 0, "angle_fx": 45_000, "power_fx": 70_000, "facing": 0,
+		"item": -1, "client_turn": 0}
+	var r2 := m2.submit(bad, 0)
+	assert_that(bool(r2["ok"])).override_failure_message("facing=0 이 통과했다").is_false()
+	assert_that(str(r2["code"])).is_equal("ERR_FACING")
