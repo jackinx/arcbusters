@@ -1,3 +1,10 @@
+---
+id: impl_ISSUE2
+from: impl
+to: pm
+status: ready
+inputs: [issue #2, docs/06_UNIT_ROSTER.md, AGENTS.md]
+---
 # 이슈 #2 (수정요청) — Hermes 구현 현황
 
 > 작성: Hermes · 2026-12-09 · 대상 커밋: main (`docs/hermes/out/ISSUE2_구현_현황.md` 추가 커밋)
